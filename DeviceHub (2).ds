@@ -1,0 +1,8894 @@
+/*
+ * Author       : thanavel
+ * Generated on : 31-Mar-2026 17:27:21
+ * Version      : 1.0
+ */
+ application "DeviceHub"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Asset_Category
+		{
+			displayname = "Asset  Category"
+			success message = "Asset Category Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Category
+			(
+    			type = text
+				displayname = " Category"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+			blueprint components
+			{
+				stages = {"Stage2","Stage3"}
+			}
+		}
+		form Asset_Allocation
+		{
+			displayname = "Asset Allocation"
+			success message = "Asset Allocation Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_ID
+			(
+				type = picklist	
+				displayname = "Employee ID"
+				values  = Employee_details[Status == "Active"].ID
+    			displayformat = [Employee_ID + " - " + Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Reporting_Manager
+			(
+    			type = picklist
+				displayname = "Reporting Manager"
+				module = users
+				displayformat = [username]
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Branch
+			(
+				type = picklist	
+				values  = Branch.ID
+    			displayformat = [Branch_ID + " - " + Branch_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Assets
+			(
+				type = grid
+				values  = Asset_List.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Issued","Not Issued"}
+				initial value = "Not Issued"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Allocation_ID
+			(
+    			type = text
+				displayname = "Allocation ID"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Allocation_ID_index
+			(
+    			type = autonumber
+				displayname = "Allocation ID index"
+				start index = 12894
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Request_ID
+			(
+				type = picklist	
+				displayname = "Request ID"
+				values  = Request.ID
+    			displayformat = [Request_ID]
+				sortorder = ascending
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					Assign
+					(
+   						type = submit
+   						displayname = "Assign"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Asset_List
+		{
+			displayname = "Asset List"
+			success message = "Asset List Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Asset_Category
+			(
+				type = picklist	
+				displayname = "Asset  Category"
+				values  = Asset_Category.ID
+    			displayformat = [Category]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Sub_Category
+			(
+				type = picklist	
+				displayname = "Asset Sub-Category"
+				values  = Asset_Sub_Category[Asset_Category.ID == input.Asset_Category].ID
+    			displayformat = [SubCategory]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Type
+			(
+				type = picklist	
+				displayname = "Asset Type"
+				values  = Asset_Type[Asset_Category.ID == input.Asset_Category && Asset_Sub_Category.ID == input.Asset_Sub_Category].ID
+    			displayformat = [Asset_Type]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Assets
+			(
+				type = picklist	
+				values  = Items.ID
+    			displayformat = [Asset_ID + " | " + Asset_Name]
+				allow new entries
+				[
+					displayname = "Get From Store Room"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			warranty_Expiry_Date
+			(
+    			type = date
+				displayname = "warranty Expiry Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_Issue_Date
+			(
+    			type = date
+				displayname = "Asset Issue Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_Return_Date
+			(
+    			type = date
+				displayname = "Asset Return Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Employee_ID
+			(
+				type = picklist	
+				displayname = "Employee ID"
+				values  = Employee_details.ID
+    			displayformat = [Employee_ID]
+				sortorder = ascending
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Branch
+			(
+				type = picklist	
+				values  = Branch.ID
+    			displayformat = [Branch_ID]
+				sortorder = ascending
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Asset_Sub_Category
+		{
+			displayname = "Asset Sub-Category"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Asset_Category
+			(
+				type = picklist	
+				displayname = "Asset  Category"
+				values  = Asset_Category.ID
+    			displayformat = [Category]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique SubCategory
+			(
+    			type = text
+				displayname = " SubCategory"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Asset_Type
+		{
+			displayname = "Asset Type"
+			success message = "Asset Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Asset_Category
+			(
+				type = picklist	
+				displayname = "Asset  Category"
+				values  = Asset_Category.ID
+    			displayformat = [Category]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Sub_Category
+			(
+				type = picklist	
+				displayname = "Asset Sub-Category"
+				values  = Asset_Sub_Category[Asset_Category.ID == input.Asset_Category].ID
+    			displayformat = [SubCategory]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Asset_Type
+			(
+    			type = text
+				displayname = "Asset Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Assignment_Group
+		{
+			displayname = "Assignment Group"
+			success message = "Assignment Group Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Department
+			(
+				type = picklist	
+				values  = Department.ID
+    			displayformat = [Department]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Assignment_Group
+			(
+    			type = text
+				displayname = "Assignment Group"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Manager
+			(
+    			type = picklist
+				module = users
+				displayformat = [username]
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Branch
+		{
+			success message = "Branch Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Branch_name
+			(
+    			type = text
+				displayname = "Branch name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+	     			 visibility = false
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Branch_ID
+			(
+    			type = text
+				displayname = "Branch ID"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Branch_id_index
+			(
+    			type = autonumber
+				displayname = "Branch id index"
+				start index = 101
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Comments
+		{
+			success message = "Comment Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Request_ID
+			(
+				type = picklist	
+				displayname = "Request ID"
+				values  = Request.ID
+    			displayformat = [Request_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Assigned_To
+			(
+				type = picklist	
+				displayname = "Assigned To"
+				values  = Employee_details[Assignment_Group.ID == input.Request_ID.Assignment_Group].ID
+    			displayformat = [Employee_ID + " - " + Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Opened","In progress","On Hold","Closed","Cancelled"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Comment
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Cost
+			(
+				type = decimal
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			onload
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Assign","Update"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Edited_By
+			(
+    			type = email
+				displayname = "Edited By"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Date_Time
+			(
+    			type = datetime
+				displayname = "Date-Time"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_ID
+			(
+				type = picklist	
+				displayname = "Asset ID"
+				values  = Items.ID
+    			displayformat = [Asset_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Recived
+			(
+				type = radiobuttons
+				displayname = "Asset Recived"
+				maxchar = 100
+				values = {"Yes","No"}
+				initial value = "No"
+				layout = 2
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Copy_of_Order
+		{
+			displayname = "Copy of Order"
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Order_ID
+			(
+    			type = text
+				displayname = "Order ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Store_Room_Item_ID
+			(
+				type = picklist	
+				displayname = "Store Room Item ID"
+				values  = Store_Room.ID
+    			displayformat = [Store_Room_Item_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Quotation received","Confirmed","Negotiate","Received","Rejected"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				Submit
+				(
+   					type = submit
+   					displayname = "Submit"
+				)
+			}
+		}
+		form Degree
+		{
+			success message = "Degree Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Degree
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Department
+		{
+			success message = "Department Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Employee_details
+		{
+			displayname = "Employee details"
+			success message = "Employee Detail Added Successfully"
+			feature property = 512
+			Personal_Information
+			(
+				type = section
+				displayname = "Personal Information"
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Gender
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Male","Female","Others"}
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Blood_Group
+			(
+				type = picklist
+				displayname = "Blood Group"
+				maxchar = 100
+				values = {"A +Ve","A -Ve","B +Ve","B -Ve","AB +Ve","AB -Ve","O +Ve","O -Ve"}
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Image
+			(
+    			type = image
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Qualification
+			(
+				type = section
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Degree
+			(
+				type = picklist	
+				values  = Degree.ID
+    			displayformat = [Degree]
+				sortorder = ascending
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Streams
+			(
+				type = picklist	
+				values  = Streams[Degree.ID == input.Degree].ID
+    			displayformat = [Streams]
+				sortorder = ascending
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Years_of_Experience
+			(
+				type = decimal
+				displayname = "Years of Experience"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Work_information
+			(
+				type = section
+				displayname = "Work information"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Department
+			(
+				type = picklist	
+				values  = Department.ID
+    			displayformat = [Department]
+				sortorder = ascending
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Assignment_Group
+			(
+				type = picklist	
+				displayname = "Assignment Group"
+				values  = Assignment_Group[Department.ID == input.Department].ID
+    			displayformat = [Assignment_Group]
+				sortorder = ascending
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Role
+			(
+				type = picklist	
+				values  = Role.ID
+    			displayformat = [Role]
+				sortorder = ascending
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Branch
+			(
+				type = picklist	
+				values  = Branch.ID
+    			displayformat = [Branch_ID + " - " + Branch_name]
+				sortorder = ascending
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 4
+	 			column = 0   
+				width = medium
+			)
+			Employee_ID
+			(
+    			type = autonumber
+				displayname = "Employee ID"
+				start index = 2796358
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Pending","Active","Inactive"}
+				initial value = "Pending"
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Date_Of_Joining
+			(
+    			type = date
+				displayname = "Date Of Joining"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+	
+			customize
+			(
+				label width = 150px
+			)
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Issues
+		{
+			success message = "Issue Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Department
+			(
+				type = picklist	
+				values  = Department.ID
+    			displayformat = [Department]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Assignment_Group
+			(
+				type = picklist	
+				displayname = "Assignment Group"
+				values  = Assignment_Group[Department.ID == input.Department].ID
+    			displayformat = [Assignment_Group]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Issues
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Item_Details_List
+		{
+			displayname = "Item Details List"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Store_Room
+			(
+				type = picklist	
+				displayname = "Store Room"
+				values  = Store_Room.ID
+    			displayformat = [Store_Room_Item_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have purchased_Date
+			(
+    			type = date
+				displayname = "purchased Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have warranty_period
+			(
+				type = number
+				displayname = "warranty period(In Months)"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have warranty_Expiry_Date
+			(
+    			type = date
+				displayname = "warranty Expiry Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Next_Service_Date
+			(
+    			type = date
+				displayname = "Next Service Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Cost
+			(
+				type = decimal
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Available","Unavailable"}
+				initial value = "Available"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Item_ID
+			(
+    			type = autonumber
+				displayname = "Item ID"
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Items
+		{
+			success message = "Item Added Successfully"
+			Asset_Information
+			(
+				type = section
+				displayname = "Asset Information"
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Asset_Category
+			(
+				type = picklist	
+				displayname = "Asset  Category"
+				values  = Asset_Category.ID
+    			displayformat = [Category]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Sub_Category
+			(
+				type = picklist	
+				displayname = "Asset Sub-Category"
+				values  = Asset_Sub_Category[Asset_Category.ID == input.Asset_Category].ID
+    			displayformat = [SubCategory]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Type
+			(
+				type = picklist	
+				displayname = "Asset Type"
+				values  = Asset_Type[Asset_Category.ID == input.Asset_Category && Asset_Sub_Category.ID == input.Asset_Sub_Category].ID
+    			displayformat = [Asset_Type]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Items
+			(
+				type = picklist	
+				values  = Store_Room[Available_Quantity > 0 && Asset_Type.ID == input.Asset_Type].ID
+    			displayformat = [Store_Room_Item_ID + " - " + Item_Names]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Assets_Expiry_Date
+			(
+				type = picklist	
+				displayname = "Assets | Expiry Date"
+				values  = Item_Details_List[Store_Room.ID == input.Items && Status == "Available"].ID
+    			displayformat = [Item_ID + " | " + warranty_Expiry_Date]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Branch
+			(
+				type = picklist	
+				values  = Branch.ID
+    			displayformat = [Branch_ID + " | " + Branch_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Employee_details
+			(
+				type = picklist	
+				displayname = "Employee details"
+				values  = Employee_details.ID
+    			displayformat = [Employee_ID + " - " + Name.first_name]
+				sortorder = ascending
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Asset_ID
+			(
+    			type = text
+				displayname = "Asset ID"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Asset_ID_index
+			(
+    			type = autonumber
+				displayname = "Asset ID index"
+				start index = 1000010000
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Barcode
+			(
+    			type = image
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Available","Assigned","In-Use","Under Maintenance","Disposed"}
+				initial value = "Available"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Asset_Name
+			(
+    			type = text
+				displayname = "Asset Name"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Order
+		{
+			success message = "Order Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Store_Room_Item_ID
+			(
+				type = picklist	
+				displayname = "Store Room Item ID"
+				values  = Store_Room.ID
+    			displayformat = [Store_Room_Item_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Item_Name
+			(
+    			type = text
+				displayname = "Item Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_Sub_Category
+			(
+				type = picklist	
+				displayname = "Asset Sub-Category"
+				values  = Asset_Sub_Category.ID
+    			displayformat = [SubCategory]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_Type
+			(
+				type = picklist	
+				displayname = "Asset Type"
+				values  = Asset_Type.ID
+    			displayformat = [Asset_Type]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Quantity
+			(
+				type = number
+				displayname = "Total Quantity"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			In_Stock_Quantity
+			(
+				type = number
+				displayname = "In Stock Quantity"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Quantity
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Available_Quantity
+			(
+				type = number
+				displayname = "Available Quantity"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Price_per_piece
+			(
+				type = decimal
+				displayname = "Price per piece"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			warranty_period_In_Months
+			(
+				type = number
+				displayname = "warranty period(In Months)"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Amount
+			(
+				type = decimal
+				displayname = "Total Amount"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Order_ID
+			(
+    			type = text
+				displayname = "Order ID"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Order_id_index
+			(
+    			type = autonumber
+				displayname = "Order id index"
+				start index = 101
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Awaiting Admin Approval","Order Created","Quotation received","Confirmed","Negotiate","Received","Rejected","Completed"}
+				initial value = "Awaiting Admin Approval"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Folder_Path
+			(
+    			type = text
+				displayname = "Folder Path"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					Submit1
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Purchase_Documents
+		{
+			displayname = "Purchase Documents"
+			success message = "Purchase Document Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Order
+			(
+				type = picklist	
+				values  = Order.ID
+    			displayformat = [Order_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Purchase_Documents
+			(
+    			type = upload file
+				displayname = "Purchase Documents"
+    			file count = 10
+				browse = local_drive
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Request
+		{
+			success message = "Asset Request Added Successfully"
+			feature property = 512
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Employee_ID
+			(
+				type = picklist	
+				displayname = "Employee ID"
+				values  = Employee_details.ID
+    			displayformat = [Employee_ID + " - " + Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname =""
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname =""
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Asset_ID
+			(
+				type = picklist	
+				displayname = "Asset ID"
+				values  = Items.ID
+    			displayformat = [Asset_ID + " |  " + Asset_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Department
+			(
+				type = picklist	
+				values  = Department.ID
+    			displayformat = [Department]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Assignment_Group
+			(
+				type = picklist	
+				displayname = "Assignment Group"
+				values  = Assignment_Group[Department.ID == input.Department].ID
+    			displayformat = [Assignment_Group]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Issues
+			(
+				type = picklist	
+				values  = Issues[Department.ID == input.Department && Assignment_Group.ID == input.Assignment_Group].ID
+    			displayformat = [Issues]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Serial_Number
+			(
+				type = number
+				displayname = "Serial Number"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Section2
+			(
+				type = section
+				displayname = "Section"
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			must have Description
+			(
+    			type = textarea
+				height = 80px
+	 			row = 2
+	 			column = 1   
+				width = 790px
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Request_ID
+			(
+    			type = text
+				displayname = "Request ID"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Request_ID_index
+			(
+    			type = autonumber
+				displayname = "Request ID index"
+				start index = 1011
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Requested_Date
+			(
+    			type = datetime
+				displayname = "Requested Date"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Assigned_To
+			(
+				type = picklist	
+				displayname = "Assigned To"
+				values  = Employee_details.ID
+    			displayformat = [Employee_ID + " - " + Name.first_name]
+				sortorder = ascending
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Manager
+			(
+    			type = picklist
+				module = users
+				displayformat = [username]
+	 			row = 3
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Opened","In progress","On Hold","Closed","Cancelled","Awaiting Manager Approval","Awaiting Admin Approval","Rejected"}
+				initial value = "Opened"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			is_Asset_Assigned
+			(
+				type = picklist
+				displayname = "Is Asset Assigned"
+				maxchar = 100
+				values = {"Yes","No"}
+				initial value = "No"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			customize
+			(
+				label width = 150px
+			)
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Role
+		{
+			success message = "Role Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Store_Room
+		{
+			displayname = "Store Room"
+			success message = "Store Room Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Asset_Category
+			(
+				type = picklist	
+				displayname = "Asset  Category"
+				values  = Asset_Category.ID
+    			displayformat = [Category]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Sub_Category
+			(
+				type = picklist	
+				displayname = "Asset Sub-Category"
+				values  = Asset_Sub_Category[Asset_Category.ID == input.Asset_Category].ID
+    			displayformat = [SubCategory]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Type
+			(
+				type = picklist	
+				displayname = "Asset Type"
+				values  = Asset_Type[Asset_Category.ID == input.Asset_Category && Asset_Sub_Category.ID == input.Asset_Sub_Category].ID
+    			displayformat = [Asset_Type]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Item_Names
+			(
+    			type = text
+				displayname = "Item Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Description
+			(
+    			type = textarea
+				displayname = "Description "
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Vendor
+			(
+				type = picklist	
+				values  = Vendor[Status == "Active"].ID
+    			displayformat = [Vendor_ID + " - " + Vendor_Name.first_name + " - " + Company_Name]
+				allow new entries
+				[
+					displayname = "Add New Vendor"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Store_Room_Item_ID
+			(
+    			type = text
+				displayname = "Store Room Item ID"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Store_Room_Item_ID_Index
+			(
+    			type = autonumber
+				displayname = "Store Room Item ID Index"
+				start index = 1001
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Available_Quantity
+			(
+				type = number
+				displayname = "Available Quantity"
+				initial value = 0
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Total_Quantity
+			(
+				type = number
+				displayname = "Total Quantity"
+				initial value = 0
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Is_stock_in_queue
+			(
+				type = number
+				displayname = "Is stock in queue"
+				initial value = 0
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Streams
+		{
+			success message = "Stream Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Degree
+			(
+				type = picklist	
+				values  = Degree.ID
+    			displayformat = [Degree]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Streams
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Update_Store_Room_stock
+		{
+			displayname = "Update Store Room stock"
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Store_Room_Item_ID
+			(
+				type = picklist	
+				displayname = "Store Room Item ID"
+				values  = Store_Room.ID
+    			displayformat = [Store_Room_Item_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Item_Name
+			(
+    			type = text
+				displayname = "Item Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Quantity
+			(
+				type = number
+				displayname = "Total Quantity"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Available_Quantity
+			(
+				type = number
+				displayname = "Available Quantity"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Order_ID
+			(
+				type = picklist	
+				displayname = "Order ID"
+				values  = Order[Status == "Received"].ID
+    			displayformat = [Order_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			New_Quantity
+			(
+				type = number
+				displayname = "New Quantity"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			warranty_period_In_Months
+			(
+				type = number
+				displayname = "warranty period(In Months)"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Cost
+			(
+				type = decimal
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				Submit
+				(
+   					type = submit
+   					displayname = "Submit"
+				)
+			}
+		}
+		form Vendor
+		{
+			success message = "Vendor Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Vendor_Name
+			(
+    			type = name
+				displayname = "Vendor Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Company_Name
+			(
+    			type = text
+				displayname = "Company  Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Developer_tool
+			(
+				type = section
+				displayname = "Developer tool"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Vendor_ID
+			(
+    			type = text
+				displayname = "Vendor ID"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Vendor_id_index
+			(
+    			type = autonumber
+				displayname = "Vendor id index"
+				start index = 1001
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Active","Inactive","Pending","Rejected"}
+				initial value = "Pending"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Vendors
+		{
+			displayName = "All Vendors"
+			show all rows from Vendor    
+			(
+				Company_Name as "Company  Name"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Vendor_Name  as "Vendor Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Email
+				Vendor_id_index as "Vendor id index"
+				Vendor_ID as "Vendor ID"
+				Status
+			)
+			conditional formatting
+			(
+				"Active"
+				{
+				condition = (Status == "Active")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"Inactive"
+				{
+				condition = (Status == "Inactive")
+				fields = [Status]
+				format = "color:#e64d3b;"
+				}
+				"Pending"
+				{
+				condition = (Status == "Pending")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+			)
+		}
+		default list All_Asset_Categories
+		{
+			displayName = "Asset Categories"
+			show all rows from Asset_Category    
+			(
+				Category as " Category"
+			)
+		}
+		default list Asset_Sub_Category_Report
+		{
+			displayName = "Asset Sub-Category Report"
+			show all rows from Asset_Sub_Category    
+			(
+				SubCategory as " SubCategory"
+				Asset_Category as "Asset  Category"
+			)
+			group by
+			(
+				Asset_Category ascending
+			)
+		}
+		default list All_Asset_Types
+		{
+			displayName = "Asset Types"
+			show all rows from Asset_Type    
+			(
+				Asset_Category as "Asset  Category"
+				Asset_Sub_Category as "Asset Sub-Category"
+				Asset_Type as "Asset Type"
+			)
+			group by
+			(
+				Asset_Category ascending
+			)
+		}
+		default list All_Branches
+		{
+			displayName = "All Branches"
+			show all rows from Branch    
+			(
+				Branch_name as "Branch name"
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Branch_id_index as "Branch id index"
+				Branch_ID as "Branch ID"
+			)
+		}
+		default list All_Items
+		{
+			displayName = "Items"
+			show all rows from Items    
+			(
+				Asset_ID as "Asset ID"
+				Items.Item_Names as "Asset Name"
+				Barcode
+				Branch
+				Status
+				Assets_Expiry_Date.Item_ID as "Serial Number"
+				Asset_Category as "Asset  Category"
+				Asset_Sub_Category as "Asset Sub-Category"
+				Asset_Type as "Asset Type"
+				Asset_Name as "Asset Name"
+				Assets_Expiry_Date.Cost
+			)
+			conditional formatting
+			(
+				"available"
+				{
+				condition = (Status == "Available")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"Assigned"
+				{
+				condition = (Status == "Assigned")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+				"In use"
+				{
+				condition = (Status == "In-Use")
+				fields = [Status]
+				format = "color:#f1c50e;"
+				}
+				"Under Maintenance"
+				{
+				condition = (Status == "Under Maintenance")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+			)
+		}
+		default list All_Store_Room
+		{
+			displayName = "Store Room"
+			show all rows from Store_Room    
+			(
+				Item_Names as "Item Name"
+				Asset_Type as "Asset Type"
+				Available_Quantity as "Available Quantity"
+				Total_Quantity as "Total Quantity"
+				custom action "Update stock"
+				(
+	  			workflow = update_stock
+				show action in edit record menu = true
+				column header = "Update stock"
+				condition = (Is_stock_in_queue > 0)
+				)
+				Description as "Description "
+				Vendor
+				Store_Room_Item_ID as "Store Room Item ID"
+				Asset_Category as "Asset  Category"
+				Asset_Sub_Category as "Asset Sub-Category"
+				Is_stock_in_queue as "Is stock in queue"
+			)
+			custom actions
+			(
+				"Send PO"
+				(
+	  			workflow = Send_purchase_order_to_ve
+				show action in view header = true
+				confirmation before execution
+				(
+					message for individual record = "Execute the Send PO action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+			)
+		}
+		default list Item_Details_List_Report
+		{
+			displayName = "Item Details List Report"
+			show all rows from Item_Details_List    
+			(
+				purchased_Date as "purchased Date"
+				warranty_Expiry_Date as "warranty Expiry Date"
+				Cost
+				warranty_period as "warranty period(In Months)"
+				Store_Room as "Store Room"
+				Store_Room.Item_Names as "Item Name"
+				Status
+				Item_ID as "Item ID"
+				Next_Service_Date as "Next Service Date"
+			)
+			group by
+			(
+				Store_Room ascending
+			)
+			conditional formatting
+			(
+				"available"
+				{
+				condition = (Status == "Available")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"Unavailable"
+				{
+				condition = (Status == "Unavailable")
+				fields = [Status]
+				format = "color:#e64d3b;"
+				}
+			)
+		}
+		default list All_Employee_Details
+		{
+			displayName = "All Employee Details"
+			show all rows from Employee_details    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Employee_ID as "Employee ID"
+				Gender
+				Blood_Group as "Blood Group"
+				Image
+				Degree
+				Streams
+				Years_of_Experience as "Years of Experience"
+				Department
+				Assignment_Group as "Assignment Group"
+				Role
+				Status
+				Date_Of_Joining as "Date Of Joining"
+				Branch
+				Assignment_Group.Manager as "Reporting Manager"
+			)
+			conditional formatting
+			(
+				"Active"
+				{
+				condition = (Status == "Active")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"Inactive"
+				{
+				condition = (Status == "Inactive")
+				fields = [Status]
+				format = "color:#e64d3b;"
+				}
+				"Pending"
+				{
+				condition = (Status == "Pending")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+			)
+		}
+		default list All_Degrees
+		{
+			displayName = "Degrees"
+			show all rows from Degree    
+			(
+				Degree
+			)
+		}
+		default list All_Streams
+		{
+			displayName = "Streams"
+			show all rows from Streams    
+			(
+				Degree
+				Streams
+			)
+			group by
+			(
+				Degree ascending
+			)
+		}
+		default list All_Departments
+		{
+			displayName = "Departments"
+			show all rows from Department    
+			(
+				Department
+			)
+		}
+		default list All_Assignment_Groups
+		{
+			displayName = "Assignment Groups"
+			show all rows from Assignment_Group    
+			(
+				Department
+				Assignment_Group as "Assignment Group"
+				Manager
+			)
+			group by
+			(
+				Department ascending
+			)
+		}
+		default list All_Roles
+		{
+			displayName = "Roles"
+			show all rows from Role    
+			(
+				Role
+			)
+		}
+		default list All_Requests
+		{
+			displayName = "All Requests"
+			show all rows from Request    
+			(
+				Employee_ID as "Employee ID"
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Request_ID as "Request ID"
+				Assignment_Group as "Assignment Group"
+				Issues
+				Description
+				Email
+				Requested_Date as "Requested Date"
+				Status
+				Assigned_To as "Assigned To"
+				custom action "Update"
+				(
+	  			workflow = Update_comments
+				show action in edit record menu = true
+				column header = "Update"
+				)
+				Assigned_To.Employee_ID as "Employee ID"
+				Assigned_To.Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Assigned_To.Email
+				Assigned_To.Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Assigned_To.Branch
+				Assigned_To.Assignment_Group as "Assignment Group"
+				Assigned_To.Role
+				Assigned_To.Image
+			)
+			conditional formatting
+			(
+				"Awaiting for approval"
+				{
+				condition = (Status == "Awaiting Manager Approval" || Status == "Awaiting Admin Approval")
+				fields = [Status]
+				format = "color:#cc9711;"
+				}
+				"In progress"
+				{
+				condition = (Status == "In progress")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"On hold"
+				{
+				condition = (Status == "On Hold")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+				"closed"
+				{
+				condition = (Status == "Closed")
+				fields = [Status]
+				format = "color:#e64d3b;"
+				}
+				"New Formatting"
+				{
+				condition = (Status == "Cancelled" || Status == "Rejected")
+				fields = [Status]
+				format = "text-decoration:line-through;color:#e64d3b;"
+				}
+			)
+		}
+		default list All_Issues
+		{
+			displayName = "Issues"
+			show all rows from Issues    
+			(
+				Department
+				Assignment_Group as "Assignment Group"
+				Issues
+			)
+			group by
+			(
+				Department ascending
+			)
+		}
+		list Asset_Requests
+		{
+			displayName = "Asset Requests"
+			show all rows from Request  [Assignment_Group.Assignment_Group.contains("Asset Management Team") && Status == "Opened" || Status == "In progress" || Status == "On Hold"]  
+			(
+				Employee_ID as "Employee ID"
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Request_ID as "Request ID"
+				Assignment_Group as "Assignment Group"
+				Issues
+				Description
+				Email
+				custom action "Update"
+				(
+	  			workflow = Update_comments
+				show action in edit record menu = true
+				column header = "Update"
+				)
+				Requested_Date as "Requested Date"
+				Status
+				Assigned_To as "Assigned To"
+				custom action "Assign Asset"
+				(
+	  			workflow = Assign_asset_to_the_emplo
+				show action in edit record menu = true
+				column header = "Assign Asset"
+				condition = (Status == "Opened" || Status == "In progress" || Status == "On Hold" && is_Asset_Assigned == "No")
+				)
+				Assigned_To.Employee_ID as "Employee ID"
+				Assigned_To.Image
+				Assigned_To.Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Assigned_To.Email
+				Assigned_To.Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Assigned_To.Assignment_Group as "Assignment Group"
+				Assigned_To.Role
+				Assigned_To.Branch
+			)
+			conditional formatting
+			(
+				"In progress"
+				{
+				condition = (Status == "In progress")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"On hold"
+				{
+				condition = (Status == "On Hold")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+				"closed"
+				{
+				condition = (Status == "Closed")
+				fields = [Status]
+				format = "color:#e64d3b;"
+				}
+				"Cancelled"
+				{
+				condition = (Status == "Cancelled")
+				fields = [Status]
+				format = "text-decoration:line-through;color:#e64d3b;"
+				}
+				"Awaiting for approval"
+				{
+				condition = (Status == "Awaiting Manager Approval" || Status == "Awaiting Admin Approval")
+				fields = [Status]
+				format = "color:#cc9711;"
+				}
+				"Rejected"
+				{
+				condition = (Status == "Rejected")
+				fields = [Status]
+				format = "text-decoration:line-through;color:#e64d3b;"
+				}
+			)
+		}
+		list Requests
+		{
+			displayName = "Requests"
+			show all rows from Request  [Status == "Opened" || Status == "In progress" || Status == "On Hold"]  
+			(
+				Employee_ID as "Employee ID"
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Request_ID as "Request ID"
+				Assignment_Group as "Assignment Group"
+				Issues
+				Description
+				Email
+				custom action "Update"
+				(
+	  			workflow = Update_comments
+				show action in edit record menu = true
+				column header = "Update"
+				condition = (Status == "Opened" || Status == "In progress" || Status == "On Hold")
+				)
+				Requested_Date as "Requested Date"
+				Status
+				Assigned_To as "Assigned To"
+				custom action "Assign Agent"
+				(
+	  			workflow = Assign_agent_to_the_reque
+				show action in edit record menu = true
+				column header = "Assign Agent"
+				condition = (Status == "Opened" || Status == "In progress" || Status == "On Hold")
+				)
+				Assigned_To.Employee_ID as "Employee ID"
+				Assigned_To.Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Assigned_To.Email
+				Assigned_To.Image
+				Assigned_To.Assignment_Group as "Assignment Group"
+				Assigned_To.Role
+				Assigned_To.Branch
+				Assigned_To.Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+			)
+			conditional formatting
+			(
+				"In progress"
+				{
+				condition = (Status == "In progress")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"On hold"
+				{
+				condition = (Status == "On Hold")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+			)
+		}
+		default list All_Asset_Allocations
+		{
+			displayName = "Asset Allocations"
+			show all rows from Asset_Allocation    
+			(
+				Employee_ID as "Employee ID"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Reporting_Manager as "Reporting Manager"
+				Allocation_ID as "Allocation ID"
+				Allocation_ID_index as "Allocation ID index"
+				Branch
+				Assets
+				(
+					field = Assets.Asset_Type + " | " + Assets.Assets
+				)
+				Status
+				custom action "Issue "
+				(
+	  			workflow = Issue_the_asset
+				show action in edit record menu = true
+				column header = "Issue "
+				condition = (Status == "Not Issued")
+				confirmation before execution
+				(
+					message for individual record = "Execute the Issue  action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+				Request_ID as "Request ID"
+				Role
+			)
+			group by
+			(
+				Status descending
+			)
+			conditional formatting
+			(
+				"Not issued"
+				{
+				condition = (Status == "Not Issued")
+				fields = [Status]
+				format = "color:#e64d3b;"
+				}
+				"issued"
+				{
+				condition = (Status == "Issued")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+			)
+		}
+		default list All_Asset_Lists
+		{
+			displayName = "Asset Lists"
+			show all rows from Asset_List    
+			(
+				Asset_Category as "Asset  Category"
+				Asset_Sub_Category as "Asset Sub-Category"
+				Asset_Type as "Asset Type"
+				Assets
+				Branch
+				warranty_Expiry_Date as "warranty Expiry Date"
+				Asset_Return_Date as "Asset Return Date"
+				Asset_Issue_Date as "Asset Issue Date"
+				Employee_ID as "Employee ID"
+				Employee_ID.Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				custom action "Return"
+				(
+	  			workflow = return_the_asset
+				show action in edit record menu = true
+				column header = "Return"
+				condition = (Asset_Issue_Date is not null && Asset_Return_Date is null)
+				confirmation before execution
+				(
+					message for individual record = "Execute the Return action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+			)
+		}
+		default list All_Comments
+		{
+			displayName = "Comments"
+			show all rows from Comments    
+			(
+				onload as "Action"
+				Comment
+				Request_ID as "Request ID"
+				Edited_By as "Edited By"
+				Date_Time as "Date-Time"
+				Assigned_To as "Assigned To"
+				Status
+				Asset_ID as "Asset ID"
+				Cost
+				Asset_Recived as "Asset Recived"
+			)
+		}
+		list Service_Requests
+		{
+			displayName = "Service Requests"
+			show all rows from Request  [Assignment_Group.Assignment_Group == "Asset Service and Maintenance" && Status == "Opened" || Status == "In progress" || Status == "On Hold"]  
+			(
+				Employee_ID as "Employee ID"
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Request_ID as "Request ID"
+				Assignment_Group as "Assignment Group"
+				custom action "Update"
+				(
+	  			workflow = Update_comments
+				show action in edit record menu = true
+				column header = "Update"
+				condition = (Status == "Opened" || Status == "In progress" || Status == "On Hold")
+				)
+				Issues
+				Description
+				Email
+				custom action "Assign Agent"
+				(
+	  			workflow = Assign_agent_to_the_reque
+				show action in edit record menu = true
+				column header = "Assign Agent"
+				condition = (Status == "Opened" || Status == "In progress" || Status == "On Hold")
+				)
+				Requested_Date as "Requested Date"
+				Status
+				Assigned_To as "Assigned To"
+				Assigned_To.Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Assigned_To.Employee_ID as "Employee ID"
+				Assigned_To.Email
+				Assigned_To.Image
+				Assigned_To.Assignment_Group as "Assignment Group"
+				Assigned_To.Role
+				Assigned_To.Branch
+				Assigned_To.Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+			)
+			conditional formatting
+			(
+				"In progress"
+				{
+				condition = (Status == "In progress")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"On hold"
+				{
+				condition = (Status == "On Hold")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+			)
+		}
+		default list All_Orders
+		{
+			displayName = "Orders"
+			show all rows from Order    
+			(
+				Store_Room_Item_ID as "Store Room Item ID"
+				Item_Name as "Item Name"
+				Asset_Sub_Category as "Asset Sub-Category"
+				Asset_Type as "Asset Type"
+				Total_Quantity as "Total Quantity"
+				In_Stock_Quantity as "In Stock Quantity"
+				Quantity
+				Order_ID as "Order ID"
+				Order_id_index as "Order id index"
+				Status
+				Available_Quantity as "Available Quantity"
+				Price_per_piece as "Price per piece"
+				Total_Amount as "Total Amount"
+				custom action "Status"
+				(
+	  			workflow = confirmed_order
+				show action in edit record menu = true
+				column header = "Status"
+				condition = (Status != "Awaiting Admin Approval" && Status != "Order Created" && Status != "Rejected" && Status != "Received" && Status != "Completed")
+				)
+				warranty_period_In_Months as "warranty period(In Months)"
+				Added_Time as "Date"
+				Folder_Path as "Folder Path"
+			)
+			custom actions
+			(
+				"Upload Documents"
+				(
+	  			workflow = upload_document_to_the_wo
+				show action in view header = true
+				show action in edit record menu = true
+				condition = (Status == "Received")
+				)
+			)
+			conditional formatting
+			(
+				"Rejected"
+				{
+				condition = (Status == "Rejected")
+				fields = [Status]
+				format = "text-decoration:line-through;color:#e64d3b;"
+				}
+				"Order created"
+				{
+				condition = (Status == "Order Created")
+				fields = [Status]
+				format = "color:#f1c50e;"
+				}
+				"Quotation received"
+				{
+				condition = (Status == "Quotation received")
+				fields = [Status]
+				format = "color:#e77f06;"
+				}
+				"Negotiate"
+				{
+				condition = (Status == "Negotiate")
+				fields = [Status]
+				format = "color:#107c91;"
+				}
+				"Received"
+				{
+				condition = (Status == "Received")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+				"Confirmed"
+				{
+				condition = (Status == "Confirmed")
+				fields = [Status]
+				format = "color:#19bc9f;"
+				}
+			)
+		}
+		default list All_Purchase_Documents
+		{
+			displayName = "All Purchase Documents"
+			show all rows from Purchase_Documents    
+			(
+				Purchase_Documents as "Purchase Documents"
+				Order
+			)
+		}
+		pivotchart Asset_Request
+		{ 
+			displayname = "Asset Request"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1773648464817_Request
+				show all rows from Request
+				(
+			Employee_ID  as "Employee ID"
+			Name 
+ 			(
+ 				first_name as "Name"
+ 				prefix as "Name.Prefix"
+ 				last_name as "Name."
+ 				suffix as "Name.Suffix"
+     			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+ 			)
+			Email 
+			Asset_ID  as "Asset ID"
+			Status 
+			Assignment_Group  as "Assignment Group"
+			Request_ID  as "Request ID"
+				)
+		}
+		pivotchart Asset_services_Request
+		{ 
+			displayname = "Asset services Request"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1773648464817_Request
+				show all rows from Request
+				(
+			Employee_ID  as "Employee ID"
+			Name 
+ 			(
+ 				first_name as "Name"
+ 				prefix as "Name.Prefix"
+ 				last_name as "Name."
+ 				suffix as "Name.Suffix"
+     			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+ 			)
+			Email 
+			Asset_ID  as "Asset ID"
+			Status 
+			Assignment_Group  as "Assignment Group"
+			Request_ID  as "Request ID"
+				)
+		}
+		pivotchart Over_All_Count
+		{ 
+			displayname = "Over All Count"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1773797217605_Store_Room
+				show all rows from Store_Room
+				(
+			Asset_Category  as "Asset  Category"
+			Asset_Sub_Category  as "Asset Sub-Category"
+			Asset_Type  as "Asset Type"
+			Item_Names  as "Item Name"
+			Vendor 
+			Store_Room_Item_ID  as "Store Room Item ID"
+			Store_Room_Item_ID_Index  as "Store Room Item ID Index"
+			Total_Quantity  as "Total Quantity"
+			Available_Quantity  as "Available Quantity"
+				)
+		}
+		pivotchart Items1
+		{ 
+			displayname = "Items"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1773798900335_Items
+				show all rows from Items
+				(
+			Asset_Category  as "Asset  Category"
+			Asset_Sub_Category  as "Asset Sub-Category"
+			Asset_Type  as "Asset Type"
+			Items 
+			Assets_Expiry_Date  as "Assets | Expiry Date"
+			Branch 
+			Employee_details  as "Employee details"
+			Status 
+				)
+		}
+		pivotchart Ticket_Counts
+		{ 
+			displayname = "Ticket Counts"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1773648464817_Request
+				show all rows from Request
+				(
+			Employee_ID  as "Employee ID"
+			Name 
+ 			(
+ 				first_name as "Name"
+ 				prefix as "Name.Prefix"
+ 				last_name as "Name."
+ 				suffix as "Name.Suffix"
+     			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+ 			)
+			Email 
+			Asset_ID  as "Asset ID"
+			Status 
+			Assignment_Group  as "Assignment Group"
+			Request_ID  as "Request ID"
+				)
+		}
+	}
+	pages
+	{
+		page Dashboard
+		{
+			displayname = "Dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"transparent\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\ttotal_asset = Items[ID != null].count();\n\tavailable_asset = Items[ID != null &amp;&amp; Status == &quot;Available&quot;].count();\n\tin_use = Items[ID != null &amp;&amp; Status == &quot;In-Use&quot;].count();\n\tunder_maintenance = Items[ID != null &amp;&amp; Status == &quot;Under Maintenance&quot;].count();\n\tassigned = Items[ID != null &amp;&amp; Status == &quot;Assigned&quot;].count();\n\t%&gt;\n&lt;style&gt;\n.Layout.elemContainment{\n\t    padding: 5px !important;\n}\n.welcome{\n  color: whitesmoke;\n   border: 1px solid #452224;\n    border-radius: 10px;\n    padding: 10px;\n    box-shadow: 0 2px 6px rgba(0,0,0,0.1);\n    background: linear-gradient(to right, #291a1b, #452224);\n}\n.dashboard-container\n{\n    display:flex;\n    flex-direction:column;\n    gap:20px;\n\tpadding: 10px;\n    background:#f4f6f9;\n}\n\n/* Summary cards */\n\n.summary-row\n{\n    display:flex;\n    gap:20px;\n}\n\n.card\n{\n    flex:1;\n    background:white;\n    border-radius:10px;\n    padding:20px;\n    box-shadow:0 2px 6px rgba(0,0,0,0.1);\n\ttransition: 0.3s;\n}\n\n.card-title\n{\n    font-size:14px;\n    color:#777;\n}\n\n.card-value\n{\n    font-size:28px;\n    font-weight:bold;\n    margin-top:5px;\n}\n.card{border-left:5px solid #452224;}\n.card:hover{\n\tcolor: whitesmoke;\n\tbackground: linear-gradient(to right, #291a1b, #452224);\n\ttransform: translateY(-6px);\n\tbox-shadow: 0px 0px 2px #4B2829;\n}\n&lt;/style&gt;\n&lt;div class=&quot;dashboard-container&quot;&gt;\n\n\t&lt;div class=&quot;welcome&quot;&gt;\n    \t&lt;h1&gt;Welcome, &lt;%=zoho.loginuser%&gt;&lt;/h1&gt;\n    \t&lt;p&gt;Manage and Track Your Assets Easily&lt;/p&gt;\n\t&lt;/div&gt;\n    &lt;!-- Summary Cards --&gt;\n    &lt;div class=&quot;summary-row&quot;&gt;\n\n        &lt;div class=&quot;card&quot;&gt;\n            &lt;div class=&quot;card-title&quot;&gt;Total Assets&lt;/div&gt;\n            &lt;div class=&quot;card-value&quot;&gt;&lt;%=total_asset%&gt;&lt;/div&gt;\n        &lt;/div&gt;\n\n        &lt;div class=&quot;card&quot;&gt;\n            &lt;div class=&quot;card-title&quot;&gt;Available Assets&lt;/div&gt;\n            &lt;div class=&quot;card-value&quot;&gt;&lt;%=available_asset%&gt;&lt;/div&gt;\n        &lt;/div&gt;\n\n        &lt;div class=&quot;card&quot;&gt;\n            &lt;div class=&quot;card-title&quot;&gt;In Use Assets&lt;/div&gt;\n            &lt;div class=&quot;card-value&quot;&gt;&lt;%=in_use%&gt;&lt;/div&gt;\n        &lt;/div&gt;\n\t\t\n\t\t &lt;div class=&quot;card&quot;&gt;\n            &lt;div class=&quot;card-title&quot;&gt;Assigned Assets&lt;/div&gt;\n            &lt;div class=&quot;card-value&quot;&gt;&lt;%=assigned%&gt;&lt;/div&gt;\n        &lt;/div&gt;\n\n\t\t&lt;div class=&quot;card&quot;&gt;\n            &lt;div class=&quot;card-title&quot;&gt;Maintenance&lt;/div&gt;\n            &lt;div class=&quot;card-value&quot;&gt;&lt;%=under_maintenance%&gt;&lt;/div&gt;\n        &lt;/div&gt;\n&lt;/div&gt;\n&lt;%\n\n}%&gt;]]>\n</dsp>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '10px'\n\tpaddingLeft = '50px'\n\tpaddingRight = '50px'\n\tpaddingBottom = '10px'\n\tbgColor = '#F3F4F8'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpaddingTop = '5px'\n\tpaddingLeft = '5px'\n\tpaddingRight = '100px'\n\tpaddingBottom = '5px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\thAlign = 'center'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Asset_Requests'\n\t\ttarget = 'popup'\n\t\tpopupWidth = '90%'\n\t  \tpopupHeight = '80%'\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '51.9969px'\n\theight = '51.9969px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '5px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n\n\t  value = 'Asset Requests'\n>\n</text>\n\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '5px'\n\tpaddingLeft = '5px'\n\tpaddingRight = '100px'\n\tpaddingBottom = '5px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\thAlign = 'center'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Service_Requests'\n\t\ttarget = 'popup'\n\t\tpopupWidth = '90%'\n\t  \tpopupHeight = '80%'\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '51.9969px'\n\theight = '51.9969px'\n\ttype = 'icon'\n\tvalue = 'ui-1-settings'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '5px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n\n\t  value = 'Service Requests'\n>\n</text>\n\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '5px'\n\tpaddingLeft = '5px'\n\tpaddingRight = '100px'\n\tpaddingBottom = '5px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\thAlign = 'center'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Asset_Allocations'\n\t\ttarget = 'popup'\n\t\tpopupWidth = '90%'\n\t  \tpopupHeight = '80%'\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '51.9969px'\n\theight = '51.9969px'\n\ttype = 'icon'\n\tvalue = 'design-2-scale-up'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '5px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n\n\t  value = 'Issue Asset'\n>\n</text>\n\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '5px'\n\tpaddingLeft = '5px'\n\tpaddingRight = '100px'\n\tpaddingBottom = '5px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\thAlign = 'center'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Asset_Lists'\n\t\ttarget = 'popup'\n\t\tpopupWidth = '90%'\n\t  \tpopupHeight = '80%'\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '51.9969px'\n\theight = '51.9969px'\n\ttype = 'icon'\n\tvalue = 'arrows-4-priority-low'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '5px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n\n\t  value = 'Return'\n>\n</text>\n\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '5px'\n\tpaddingLeft = '5px'\n\tpaddingRight = '100px'\n\tpaddingBottom = '5px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\thAlign = 'center'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Items'\n\t\ttarget = 'popup'\n\t\tpopupWidth = '90%'\n\t  \tpopupHeight = '80%'\n\tcolor = '#FFFFFF'\n\tbgColor = 'theme'\n\twidth = '51.9969px'\n\theight = '51.9969px'\n\ttype = 'icon'\n\tvalue = 'ui-2-grid-49'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '5px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n\n\t  value = 'Items'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='34%'\n   \t>\n\t<report \n\telementName='Report 5'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Ticket_Counts'\n\t\n\t\tiszreport = 'true'\n\theightType = 'custom'\n\theightValue = '400'\n\n/>\n</column><column\n   \t\t width='33%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Asset_Request'\n\t\n\t\tiszreport = 'true'\n\theightType = 'custom'\n\theightValue = '400'\n\n/>\n</column><column\n   \t\t width='33%'\n   \t>\n\t<report \n\telementName='Report 1'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Asset_services_Request'\n\t\n\t\tiszreport = 'true'\n\theightType = 'custom'\n\theightValue = '400'\n\n/>\n</column>\n</row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report 4'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Items1'\n\t\n\t\tiszreport = 'true'\n\theightType = 'custom'\n\theightValue = '150'\n\n/>\n</column><column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report 3'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Over_All_Count'\n\t\n\t\tiszreport = 'true'\n\theightType = 'custom'\n\theightValue = '400'\n\n/>\n</column>\n</row><row>\n\t<column\n   \t\t width='26%'\n   \t>\n\t<board\n    \n\tbgColor = '#FFFFFF'\n        bgColorType = 'solid'\n\tpadding = '0px'\nelementName='Board'\n    layoutType = 'grid'\n        items = '1'\n    appLinkName = 'thisapp'\n    formLinkName = 'Order'\n    rankBy = 'ID'\n    rankOrder = 'highestToLowest'\n    rankAggregate = 'count'\n    limit = '5'\n    groupBy = 'Status'\n    criteriaString = 'Status == &quot;Order Created&quot; || Status == &quot;Quotation received&quot; || Status == &quot;Confirmed&quot; || Status == &quot;Received&quot; || Status == &quot;Negotiate&quot;'\n>\n<boardHeader>\n    <pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '14px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '14px'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#000000'\n\tsize = '17px'\n\tbold = 'true' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n\n\t  value = 'Order Status Count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</boardHeader>\n<boardLayout\n                paddingRight = '15px'\n                paddingBottom = '14px'\n                paddingLeft = '15px'\n                paddingTop = '2px'\n                itemGap = '10px'\n>\n    <pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingLeft = '20px'\n\tpaddingRight = '20px'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '12px'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '10px'\n\tpaddingBottom = '10px'\n\n\t\twidth = '70%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#000000'\n\tsize = '19px'\n\tbold = 'true' \n\ttype = 'boardData'\n\n\n    lineHeight = '26'\n    numOfLines = '1'\n\n\n\n\n\n\t  value = 'rank'\n>\n</text>\n\n</pc><pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '20px'\n\n\tcolor = '#000000'\n\tbgColor = '#F7F7FB'\n\twidth = '36px'\n\theight = '36px'\n\ttype = 'icon'\n\tvalue = 'education-books-46'\n\tsize = '20px'\n\tcornerRadius = '18px'\n\ticonType = 'outline'\n/>\n</pc><pc \n\t\n>\n\t<text \n\n\tmarginLeft = '15px'\n\tcolor = '#000000'\n\tsize = '16px'\n\ttype = 'boardData'\n\n\n    lineHeight = '22'\n    numOfLines = '1'\n\n\n\n\n\n\t  value = 'groupedField'\n>\n</text>\n\n</pc>\n</pr>\n</pc><pc \n\t\tpaddingTop = '10px'\n\tpaddingBottom = '10px'\n\n\t\twidth = '30%'\n\t\thAlign = 'right'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = 'theme'\n\tsize = '17px'\n\tbold = 'true' \n\ttype = 'boardData'\n\n\n    lineHeight = '23'\n    numOfLines = '1'\n\n\n\n\n\n\t  value = 'rankAggregate'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</boardLayout>\n</board>\n</column><column\n   \t\t width='74%'\n   \t>\n\t<chart \n\telementName='Chart'\n\n\t\n\ttitle = 'Amount Spend on vendor'\n\t\n\t\ttitleColor = '#222326'\n\ttype = 'Line'\n\txtitle = 'Vendor'\n\tytitle = 'Total Amount'\n\tbgColor = '#FFFFFF'\n\ttheme = '#764852'\n\tlegendPos = 'center.top'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Order'\n\txfield = 'Store_Room_Item_ID.Vendor'\n\tyfields = 'sum:Total_Amount'\n\tshowDataLabel = 'true'\n\tunderlyingReport = 'All_Orders'\n\t\tDelugeCriteria = 'Status == &quot;Completed&quot;'\n/>\n\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report 2'\n\n\t\n\ttitle = 'Upcoming Service Date'\n\t\n\t\ttitleColor = '#222326'\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Item_Details_List_Report'\n\t\tcriteriaString = 'Next_Service_Date in next week'\n\t\n\t\tiszreport = 'false'\n\t\t\t\t\tzc_Footer = 'false'\n\t\t\t\t\tzc_AddRec = 'false'\n\t\t\t\t\tzc_EditRec = 'false'\n\t\t\t\t\tzc_Print = 'false'\n\t\t\t\t\tzc_Export = 'false'\n\t\t\t\t\tzc_DelRec = 'false'\n\t\t\t\t\tzc_DuplRec = 'false'\n\t\t\t\t\tzc_Search = 'false'\n\t\t\t\t\tzc_EditBulkRec = 'false'\n\t\t\t\t\tzc_BulkDelete = 'false'\n\t\t\t\t\tzc_BulkDuplicate = 'false'\n\theightType = 'custom'\n\theightValue = '350'\n\n/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+		 functions
+		 {
+			 Deluge
+			 {
+				 string create.CreateFolderInWD(int record_id, string folder_name)
+                 {
+                 	data = Order[ID == record_id];
+                 	response = zoho.workdrive.createFolder("" + folder_name,"xyva7b0d06ba4176245fbacf91ef3aec673fb","zoho_workdrive_connection");
+                 	data.Folder_Path=response.get("data").get("id");
+                 	return "";
+                 }
+				 string Generate.CreateUniqeId(string str, int index)
+                 {
+                 	return str + index;
+                 }
+				 void upload.sendRecordToWorkdrive(int record_id)
+                 {
+                 	data = Purchase_Documents[ID == record_id];
+                 	order = Order[ID == data.Order];
+                 	for each  file in data.Purchase_Documents
+                 	{
+                 		response = zoho.workdrive.uploadFile(file,order.Folder_Path,file + ".pdf",true,"zoho_workdrive_connection");
+                 	}
+                 }
+			 }
+		 }
+		workflow
+		{
+		form
+		{
+			Submission_Actions as "Submission Actions"
+			{
+				type =  form
+				form = Branch
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//create branch id 
+										input.Branch_ID = thisapp.Generate.CreateUniqeId("DHB",input.Branch_id_index);
+						)
+					}
+				}
+
+			}
+			hide_and_disable as "hide and disable"
+			{
+				type =  form
+				form = Branch
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Developer_tool;
+					}
+				}
+
+			}
+			hide_and_disable1 as "hide and disable"
+			{
+				type =  form
+				form = Store_Room
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Developer_tool;
+					}
+				}
+
+			}
+			Submission_Actions1 as "Submission Actions"
+			{
+				type =  form
+				form = Vendor
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//create vendor id
+										input.Vendor_ID = thisapp.Generate.CreateUniqeId("VDR",input.Vendor_id_index);
+						)
+					}
+				}
+
+			}
+			hide_and_disable2 as "hide and disable"
+			{
+				type =  form
+				form = Vendor
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Developer_tool;
+					}
+				}
+
+			}
+			get_available_asset_seria as "get available asset serial no"
+			{
+				type =  form
+				form = Items
+
+				record event = on add or edit
+
+				on user input of Items
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											store_room_rec = Store_Room[ID == input.Items];
+										input.Asset_Name = store_room_rec.Item_Names;
+						)
+					}
+				}
+
+			}
+			Submission_Actions2 as "Submission Actions"
+			{
+				type =  form
+				form = Items
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Asset_ID = thisapp.Generate.CreateUniqeId("TW",input.Asset_ID_index);
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											//update count in storeroom 
+										Item_rec = Store_Room[ID == input.Items];
+										Item_rec.Available_Quantity=Item_rec.Available_Quantity - 1;
+										//change product status
+										pro_rec = Item_Details_List[ID == input.Assets_Expiry_Date];
+										pro_rec.Status="Unavailable";
+						)
+					}
+				}
+
+			}
+			Submission_Actions3 as "Submission Actions"
+			{
+				type =  form
+				form = Store_Room
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Store_Room_Item_ID = thisapp.Generate.CreateUniqeId("STR",input.Store_Room_Item_ID_Index);
+						)
+					}
+				}
+
+			}
+			hide_and_disable3 as "hide and disable"
+			{
+				type =  form
+				form = Update_Store_Room_stock
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//diable field on load of the form
+										disable Store_Room_Item_ID;
+										disable Item_Name;
+										disable Total_Quantity;
+										disable Available_Quantity;
+										disable Cost;
+										disable New_Quantity;
+										disable warranty_period_In_Months;
+										//-------------------------------------
+										//fetch data by using store room id
+										store_room_rec = Store_Room[ID == input.Store_Room_Item_ID];
+										if(store_room_rec != null)
+										{
+											input.Item_Name = store_room_rec.Item_Names;
+											input.Total_Quantity = store_room_rec.Total_Quantity;
+											input.Available_Quantity = store_room_rec.Available_Quantity;
+										}
+						)
+					}
+				}
+
+			}
+			validate_data as "validate data"
+			{
+				type =  form
+				form = Update_Store_Room_stock
+
+				record event = on add
+					status = inactive
+
+				on user input of New_Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.New_Quantity <= 0)
+										{
+											alert "Quantity Must be greater than zero";
+											input.New_Quantity = null;
+										}
+						)
+					}
+				}
+
+			}
+			validate_data1 as "validate data"
+			{
+				type =  form
+				form = Update_Store_Room_stock
+
+				record event = on add
+					status = inactive
+
+				on user input of warranty_period_In_Months
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.warranty_period_In_Months <= 0)
+										{
+											alert "Please enter valid number, Value must be greater than zero";
+											input.warranty_period_In_Months = null;
+										}
+						)
+					}
+				}
+
+			}
+			Submission_Actions4 as "Submission Actions"
+			{
+				type =  form
+				form = Update_Store_Room_stock
+				button = Submit
+				on click
+				{
+					actions 
+					{
+					on click
+					(
+						//insert product in item list
+										loop = "".leftpad(input.New_Quantity).toList("");
+										index = 0;
+										for each  i in loop
+										{
+											if(index >= input.New_Quantity)
+											{
+												break;
+											}
+											data = insert into Item_Details_List
+											[
+												Added_User=zoho.loginuser
+												Store_Room=input.Store_Room_Item_ID
+												purchased_Date=zoho.currentdate
+												warranty_period=input.warranty_period_In_Months
+												warranty_Expiry_Date=zoho.currentdate.addMonth(input.warranty_period_In_Months)
+												Cost=input.Cost
+												Next_Service_Date=zoho.currentdate.addMonth(6)
+												Status="Available"
+											];
+											index = index + 1;
+										}
+										//update stock count in store room
+										product_rec = Store_Room[ID == input.Store_Room_Item_ID];
+										product_rec.Total_Quantity=product_rec.Total_Quantity + input.New_Quantity;
+										product_rec.Available_Quantity=product_rec.Available_Quantity + input.New_Quantity;
+										product_rec.Is_stock_in_queue=product_rec.Is_stock_in_queue - 1;
+										//update order status
+										order_rec = Order[ID == input.Order_ID];
+										order_rec.Status="Completed";
+										//refresh the parent screen sfter form submition
+										openUrl("#Script:page.parent.refresh","parent window");
+					)
+					}
+				}
+			}
+			validate_data2 as "validate data"
+			{
+				type =  form
+				form = Update_Store_Room_stock
+
+				record event = on add
+					status = inactive
+
+				on user input of Cost
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Cost <= 0)
+										{
+											alert "Amount must be greater than zero";
+											input.Cost = null;
+										}
+						)
+					}
+				}
+
+			}
+			Submission_Actions5 as "Submission Actions"
+			{
+				type =  form
+				form = Items
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//generate Barcode
+										url = "https://barcode.tec-it.com/barcode.ashx?data=" + input.ID + "-" + input.Asset_ID + "&code=Code128&translate-esc=on";
+										input.Barcode = "<img src='" + url + "'>";
+						)
+					}
+				}
+
+			}
+			hide_and_disable4 as "hide and disable"
+			{
+				type =  form
+				form = Items
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Developer_tool;
+					}
+				}
+
+			}
+			validate_data3 as "validate data"
+			{
+				type =  form
+				form = Employee_details
+
+				record event = on add or edit
+
+				on user input of Years_of_Experience
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Years_of_Experience < 0)
+										{
+											alert "Please enter valid data, value should be greater than zero";
+										}
+						)
+					}
+				}
+
+			}
+			on_submission_validation as "on submission validation"
+			{
+				type =  form
+				form = Employee_details
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Years_of_Experience < 0)
+										{
+											alert "Please enter valid data, value should be greater than zero";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			hide_and_disable5 as "hide and disable"
+			{
+				type =  form
+				form = Employee_details
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Developer_tool;
+					}
+					actions 
+					{
+						disable Branch;
+					}
+					actions  (Role is not null)
+					{
+						enable Branch;
+					}
+				}
+
+			}
+			Submission_Actions6 as "Submission Actions"
+			{
+				type =  form
+				form = Employee_details
+
+				record event = on add
+					status = inactive
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Date_Of_Joining = zoho.currentdate;
+						)
+					}
+				}
+
+			}
+			Submission_Actions7 as "Submission Actions"
+			{
+				type =  form
+				form = Request
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Request_ID = thisapp.Generate.CreateUniqeId("RES",input.Request_ID_index);
+										input.Requested_Date = zoho.currenttime;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											//set status as awating approval if the request is for asset request
+										if(input.Issues.Issues == "Request for new Asset")
+										{
+											input.Status = "Awaiting Manager Approval";
+										}
+						)
+					}
+					actions  (Assignment_Group.Assignment_Group != "Asset Management Team")
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : Email
+							subject : "Ticket Confirmation"
+							message : "<div>Dear ${Name},<br></div><div>Your ticket has been successfully created in the system.<br></div><div><br></div><div>Ticket Details:<br></div><div>Ticket ID:${Request_ID}<br></div><div>Date Raised:&nbsp;${Requested_Date}<br></div><div><br></div><p class=\"isSelectedEnd\"><span>Our support team will review your request and begin working on it shortly. You will receive further updates as the ticket progresses.</span><br></p><p class=\"isSelectedEnd\"><span>Thank you for reaching out to the support team.</span><br></p><p></p><div><span>Best Regards,</span><br></div><div><span>Support Team</span><br></div><p></p><div><br></div>"
+						)
+					}
+				}
+
+			}
+			get_respective_manager_fo as "get respective manager for the location"
+			{
+				type =  form
+				form = Employee_details
+
+				record event = on add or edit
+
+				on user input of Branch
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// if(input.Role.Role == "Manager")
+										// {
+										// 	disable Reporting_Manager;
+										// 	input.Manager_Email = zoho.adminuserid;
+										// }
+										// else
+										// {
+										// 	enable Reporting_Manager;
+										// }
+						)
+					}
+				}
+
+			}
+			get_emp_data as "get emp data"
+			{
+				type =  form
+				form = Request
+
+				record event = on add or edit
+
+				on user input of Employee_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											emp_rec = Employee_details[ID == input.Employee_ID];
+										input.Name = emp_rec.Name;
+										input.Email = emp_rec.Email;
+										//get asset owed by employee
+										assets_list = Asset_List[Employee_ID == input.Employee_ID && Asset_Return_Date == null && Asset_Issue_Date != null && Assets.Status == "In-Use"].Assets.getAll();
+										input.Asset_ID:ui.add(assets_list);
+						)
+					}
+				}
+
+			}
+			hide_and_disable6 as "hide and disable"
+			{
+				type =  form
+				form = Request
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Name,Email,Serial_Number;
+					}
+					actions 
+					{
+						hide Developer_tool,Asset_ID,Serial_Number;
+					}
+				}
+
+			}
+			get_manager_for_the_assig as "get manager for the assignment group"
+			{
+				type =  form
+				form = Request
+
+				record event = on add or edit
+
+				on user input of Assignment_Group
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//get manager info
+										Assignment_Group_rec = Assignment_Group[ID == input.Assignment_Group];
+										input.Manager = Assignment_Group_rec.Manager;
+										//show asset id field if issue is Asset Service and Maintenance related
+										if(Assignment_Group.Assignment_Group.equals("Asset Service and Maintenance"))
+										{
+											show Asset_ID;
+											show Serial_Number;
+										}
+										else
+										{
+											hide Asset_ID;
+											hide Serial_Number;
+											input.Asset_ID = null;
+											input.Serial_Number = null;
+										}
+						)
+					}
+				}
+
+			}
+			get_employee_data as "get employee data"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				on user input of Employee_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//get employee data
+										emp_rec = Employee_details[ID == input.Employee_ID];
+										input.Phone_Number = emp_rec.Phone_Number;
+										input.Email = emp_rec.Email;
+										input.Reporting_Manager = emp_rec.Assignment_Group.Manager;
+										input.Branch = emp_rec.Branch;
+										input.Role = emp_rec.Role.Role;
+						)
+					}
+				}
+
+			}
+			Submission_Actions8 as "Submission Actions"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Allocation_ID = thisapp.Generate.CreateUniqeId("ALCN",input.Allocation_ID_index);
+						)
+					}
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.loginuserid"
+							to : Email
+							subject : "Asset Allocation Confirmation – Please Collect Your Asset"
+							message : "<div style=\"background-color: #F4F9FA;padding:10px;\"><p class=\"isSelectedEnd\"><span>Dear ${Employee_ID.Name} </span> <span> , </span> <br></p><p class=\"isSelectedEnd\"><span>Greetings! </span> <br></p><p class=\"isSelectedEnd\"><span>This is to inform you that the following asset has been successfully allocated to you. </span> <br></p><p class=\"isSelectedEnd\"><br></p><div><b><span>Asset Details: </span> </b> <br></div><div><span>Allocation ID:${Allocation_ID} </span> <br></div><div><span>Assigned Date:&nbsp;${Added_Time}</span><br></div><p><br></p><p class=\"isSelectedEnd\"><span>You are requested to visit the Asset Management / IT Support Desk to collect your assigned asset at your convenience. </span> <br></p><p class=\"isSelectedEnd\"><span>Please ensure that you verify the asset details at the time of collection. If you have any questions or require assistance, feel free to contact the Asset Management Team. </span> <br></p><p class=\"isSelectedEnd\"><span>Thank you. </span> <br></p><p><br></p><div><span>Best regards, </span> <br></div><div><span>Asset Management Team </span> <br></div><p><br></p><div><br></div></div><div><br></div>"
+						)
+					}
+				}
+
+			}
+			hide_and_disable7 as "hide and disable"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Allocation_ID,Email,Phone_Number,Branch,Reporting_Manager,Role;
+					}
+					actions 
+					{
+						hide Developer_tool,Assets;
+					}
+					actions  (Employee_ID is not null)
+					{
+						show Assets;
+					}
+				}
+
+			}
+			Addition_of_row_action_ge as "Addition of row action(get data/ ui drop down)"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				on add row of Assets
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//set branch and emp id for the row
+										row.Branch=input.Branch;
+										row.Employee_ID=input.Employee_ID;
+						)
+					}
+				}
+
+			}
+			on_load_action as "on load action"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide Assets.Branch;
+										hide Assets.Asset_Issue_Date;
+										hide Assets.Asset_Return_Date;
+										hide Assets.Employee_ID;
+										disable Assets.warranty_Expiry_Date;
+										if(input.Employee_ID != null)
+										{
+											disable Employee_ID;
+											emp_rec = Employee_details[ID == input.Employee_ID];
+											input.Phone_Number = emp_rec.Phone_Number;
+											input.Email = emp_rec.Email;
+											input.Reporting_Manager = emp_rec.Assignment_Group.Manager;
+											input.Branch = emp_rec.Branch;
+											input.Role = emp_rec.Role.Role;
+										}
+						)
+					}
+				}
+
+			}
+			get_asset_warranty_Expiry as "get asset warranty Expiry Date"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				on user input of Assets.Assets
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											row.warranty_Expiry_Date=row.Assets.Assets_Expiry_Date.warranty_Expiry_Date;
+						)
+					}
+				}
+
+			}
+			on_load_action1 as "on load action"
+			{
+				type =  form
+				form = Comments
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//hide and display the respective filed base on the button actions
+										hide Edited_By;
+										hide Date_Time;
+										hide onload;
+										hide Assigned_To;
+										hide Asset_ID;
+										hide Cost;
+										hide Asset_Recived;
+										disable Request_ID;
+										disable Asset_ID;
+										if(input.onload == "Assign")
+										{
+											show Assigned_To;
+										}
+										//hide and display assdet recived statusfield
+										Request_rec = Request[ID == input.Request_ID];
+										if(Request_rec.Assignment_Group.Assignment_Group != null && Request_rec.Assignment_Group.Assignment_Group.equals("Asset Service and Maintenance"))
+										{
+											show Asset_Recived;
+										}
+										else
+										{
+											disable Asset_Recived;
+										}
+										//---------------------------
+										if(Request_rec.Asset_ID.Status == "Under Maintenance")
+										{
+											hide Asset_Recived;
+										}
+						)
+					}
+				}
+
+			}
+			Submission_Actions9 as "Submission Actions"
+			{
+				type =  form
+				form = Comments
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											Request_rec = Request[ID == input.Request_ID];
+										Request_rec.Status=input.Status;
+										Request_rec.Assigned_To=input.Assigned_To;
+										input.Edited_By = zoho.loginuserid;
+										input.Date_Time = zoho.currenttime;
+										item_rec = Items[ID == input.Asset_ID];
+										info item_rec;
+										if(input.Asset_Recived == "Yes")
+										{
+											item_rec.Status="Under Maintenance";
+										}
+										else if(Request_rec.Assignment_Group.Assignment_Group.equals("Asset Service and Maintenance") && Status == "Closed")
+										{
+											item_rec.Status="In-Use";
+											asset = Item_Details_List[ID == Request_rec.Asset_ID.Assets_Expiry_Date];
+											asset.Next_Service_Date=zoho.currentdate.addMonth(4);
+										}
+										openUrl("#Script:page.parent.refresh","parent window");
+						)
+					}
+				}
+
+			}
+			Submission_Actions10 as "Submission Actions"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//mark item as assigned one the allocation form is submited
+										for each  asset in input.Assets
+										{
+											item_rec = Items[ID == asset.Assets];
+											item_rec.Status="Assigned";
+										}
+										//change is asset assigned status as yes
+										openUrl("#Script:page.parent.refresh","parent window");
+										//change the is asset assigned status as Yes in request and it will diable thw assign asset button
+										request_rec = Request[ID == input.Request_ID];
+										request_rec.is_Asset_Assigned="Yes";
+						)
+					}
+				}
+
+			}
+			get_available_Asset_witho as "get available Asset without duplicate UI drop down"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				on user input of Assets.Asset_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//remove duplicate values
+										if(row.Asset_Type == null)
+										{
+											row.Assets=null;
+										}
+										total_Assets_list = Items[Asset_Type == row.Asset_Type && Status == "Available"].ID.getAll();
+										selected_asset_list = input.Assets.Assets.ID.getall();
+										total_Assets_list.removeall(selected_asset_list);
+										row.Assets:ui.add(total_Assets_list);
+						)
+					}
+				}
+
+			}
+			get_serial_number_for_the as "get serial number for the asset"
+			{
+				type =  form
+				form = Request
+
+				record event = on add or edit
+
+				on user input of Asset_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											item = Items[ID == input.Asset_ID];
+										input.Serial_Number = item.Assets_Expiry_Date.Item_ID;
+						)
+					}
+				}
+
+			}
+			on_submission_validation1 as "on submission validation"
+			{
+				type =  form
+				form = Request
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//cancel submit if asset ID is null
+										if(Assignment_Group.Assignment_Group.equals("Asset Service and Maintenance") && input.Asset_ID == null)
+										{
+											alert(Asset_ID,"Please enter the Asset ID");
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			open_cost_field_if_ticket as "open cost field if ticket is closed"
+			{
+				type =  form
+				form = Comments
+
+				record event = on add or edit
+
+				on user input of Status
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(Request_ID.Assignment_Group.Assignment_Group.equals("Asset Service and Maintenance") && input.Status == "Closed")
+										{
+											show Cost;
+											input.Cost = null;
+										}
+										else
+										{
+											input.Cost = 0;
+											hide Cost;
+										}
+						)
+					}
+				}
+
+			}
+			update_available_asset as "update available asset"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				on delete row of Assets
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											val = 0;
+										for each  asset in input.Assets
+										{
+											val = asset.Assets;
+											total_Assets_list = Items[Asset_Type == row.Asset_Type && Status == "Available"].ID.getAll();
+											selected_asset_list = input.Assets.Assets.ID.getall();
+											total_Assets_list.removeall(selected_asset_list);
+											total_Assets_list.add(val);
+											total_Assets_list.add(row.Assets);
+											asset.Assets:ui.add(total_Assets_list);
+											// 	rec.Room=val;
+										}
+						)
+					}
+				}
+
+			}
+			update_assets as "update assets"
+			{
+				type =  form
+				form = Asset_Allocation
+
+				record event = on add or edit
+
+				on user input of Assets.Assets
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  asset in input.Assets
+										{
+											val = asset.Assets;
+											total_Assets_list = Items[Asset_Type == row.Asset_Type && Status == "Available"].ID.getAll();
+											selected_asset_list = input.Assets.Assets.ID.getall();
+											total_Assets_list.removeall(selected_asset_list);
+											asset.Assets:ui.add(val);
+											asset.Assets:ui.add(total_Assets_list);
+											asset.Assets=val;
+										}
+						)
+					}
+				}
+
+			}
+			hide_and_disable8 as "hide and disable"
+			{
+				type =  form
+				form = Asset_List
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Developer_tool;
+					}
+				}
+
+			}
+			Validate_cost as "Validate cost"
+			{
+				type =  form
+				form = Comments
+
+				record event = on add or edit
+
+				on user input of Cost
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Cost < 0)
+										{
+											alert "please enter valid amount";
+										}
+						)
+					}
+				}
+
+			}
+			On_validation_action as "On validation action"
+			{
+				type =  form
+				form = Comments
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Cost < 0)
+										{
+											alert(Cost,"Please enter valid amount");
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			hide_and_disable9 as "hide and disable"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Item_Name,Asset_Sub_Category,Asset_Type,In_Stock_Quantity,Total_Quantity,Store_Room_Item_ID;
+					}
+					actions 
+					{
+						hide Developer_tool;
+					}
+					actions 
+					{
+						hide Available_Quantity,Price_per_piece,Total_Amount,warranty_period_In_Months;
+					}
+				}
+
+			}
+			Submission_Actions11 as "Submission Actions"
+			{
+				type =  form
+				form = Order
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Order_ID = thisapp.Generate.CreateUniqeId("ORD-",input.Order_id_index);
+										thisapp.create.CreateFolderInWD(input.ID,input.Order_ID);
+										openUrl("#Script:page.parent.refresh","parent window");
+						)
+					}
+				}
+
+			}
+			hide_and_disable10 as "hide and disable"
+			{
+				type =  form
+				form = Order
+
+				record event = on edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide Store_Room_Item_ID;
+										hide Total_Quantity;
+										hide In_Stock_Quantity;
+										show warranty_period_In_Months;
+										disable Quantity;
+										show Available_Quantity;
+										show Price_per_piece;
+										if(Status == "Quotation received" || Status == "Confirmed")
+										{
+											disable warranty_period_In_Months;
+											disable Available_Quantity;
+											disable Price_per_piece;
+										}
+						)
+					}
+				}
+
+			}
+			get_item_data as "get item data"
+			{
+				type =  form
+				form = Order
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Store_Room_Item_ID != null)
+										{
+											item_rec = Store_Room[ID == input.Store_Room_Item_ID];
+											input.Item_Name = item_rec.Item_Names;
+											input.Asset_Sub_Category = item_rec.Asset_Sub_Category;
+											input.Asset_Type = item_rec.Asset_Type;
+											input.Total_Quantity = item_rec.Total_Quantity;
+											input.In_Stock_Quantity = item_rec.Available_Quantity;
+										}
+						)
+					}
+				}
+
+			}
+			validate_data4 as "validate data"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on user input of Available_Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Available_Quantity < 0 || input.Available_Quantity > input.Quantity)
+										{
+											alert "Quantity must be greater than zero and less than or equal the Quantity";
+										}
+						)
+					}
+				}
+
+			}
+			on_submission_validation2 as "on submission validation"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Available_Quantity < 0 || input.Available_Quantity > input.Quantity)
+										{
+											alert(Available_Quantity,"Quantity must be greater than zero and less than or equal the Quantity");
+											cancel submit;
+										}
+										//------------------------------
+										if(input.Price_per_piece <= 0)
+										{
+											alert(Price_per_piece,"Amount should be greater than zero");
+											cancel submit;
+										}
+										//--------------------------------
+										if(input.Quantity <= 0)
+										{
+											alert "Value should be greater than Zero";
+											cancel submit;
+										}
+										//--------------------------------------
+										if(input.warranty_period_In_Months <= 0)
+										{
+											alert "warranty period should be greater than Zero";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			validate_data5 as "validate data"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on user input of Price_per_piece
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Price_per_piece <= 0)
+										{
+											alert "Amount should be greater than zero";
+										}
+						)
+					}
+				}
+
+			}
+			calculate_total_amount as "calculate total amount"
+			{
+				type =  form
+				form = Order
+
+				record event = on edit
+
+				on update of Price_per_piece
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Price_per_piece != null && input.Available_Quantity != null)
+										{
+											input.Total_Amount = input.Available_Quantity * input.Price_per_piece;
+										}
+						)
+					}
+				}
+
+			}
+			Submission_Actions_on_edi as "Submission Actions on edited"
+			{
+				type =  form
+				form = Order
+
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Status = "Quotation received";
+						)
+					}
+				}
+
+			}
+			hide_and_disable11 as "hide and disable"
+			{
+				type =  form
+				form = Copy_of_Order
+
+				record event = on add
+
+				field rules
+				{
+					actions 
+					{
+						disable Order_ID,Store_Room_Item_ID;
+					}
+				}
+
+			}
+			Submission_Actions12 as "Submission Actions"
+			{
+				type =  form
+				form = Copy_of_Order
+				button = Submit
+				on click
+				{
+					actions 
+					{
+					on click
+					(
+						order_rec = Order[Order_ID == input.Order_ID];
+										order_rec.Status=input.Status;
+										if(input.Status == "Received")
+										{
+											store_room_rec = Store_Room[ID == order_rec.Store_Room_Item_ID];
+											info store_room_rec.Is_stock_in_queue;
+											store_room_rec.Is_stock_in_queue=store_room_rec.Is_stock_in_queue + 1;
+										}
+										openUrl("#Script:page.parent.refresh","parent window");
+					)
+					}
+					actions 
+					{
+					on click
+					(
+						data = Order[Order_ID == input.Order_ID];
+										url = "https://creatorapp.zohopublic.in/thanavel/devicehub/form-perma/Order/t8C171uqPrZAMJN76SGZ88Bf1vatdJ7CTftCjG6XjO8CaYyeCNBjG65x9CvYr9NX09ODDbO533vvVZHWpdurkfO1QSTrSwK67PZF?recLinkID=" + data.ID + "&viewLinkName=All_Orders";
+										if(input.Status == "Negotiate")
+										{
+											sendmail
+											[
+												from :zoho.adminuserid
+												to :data.Store_Room_Item_ID.Vendor.Email
+												subject :"Request for Price Negotiation"
+												message :"Dear " + input.Store_Room_Item_ID.Vendor.Company_Name + "<br>Thank you for sharing the quotation for the requested items.<br>We appreciate your offer; however, we would like to discuss the pricing further. Based on our budget and current market comparison, we request you to kindly review and provide a more competitive price.<br>Details:<br>Item: " + data.Item_Name + "<br>Quantity: " + data.Quantity + "<br><a href='" + url + "'>Order Details</a><br>We are looking for a long-term business relationship and expect to place more orders in the future. We would appreciate it if you could offer the best possible discount.<br>Kindly share your revised quotation at the earliest.Looking forward to your positive response.<br><br>Regards,<br>XXXX"
+											]
+										}
+										//----------------------------------------------------------------------------------------
+										if(input.Status == "Confirmed")
+										{
+											sendmail
+											[
+												from :zoho.adminuserid
+												to :data.Store_Room_Item_ID.Vendor.Email
+												subject :"Order Confirmation for Asset Purchase"
+												message :"Dear " + input.Store_Room_Item_ID.Vendor.Company_Name + "<br>We are pleased to confirm our order based on the agreed quotation and discussions.<br>Details:<br>Item: " + data.Item_Name + "<br>Quantity: " + data.Quantity + "<br>Kindly proceed with the order and ensure timely delivery as discussed.Please share the invoice and shipment details once dispatched.We look forward to a smooth transaction and continued business relationship.<br><br>Regards,<br>XXXX"
+											]
+										}
+										//-----------------------------------------
+					)
+					}
+				}
+			}
+			get_order_info as "get order info"
+			{
+				type =  form
+				form = Update_Store_Room_stock
+
+				record event = on add
+
+				on user input of Order_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											order_rec = Order[ID == input.Order_ID];
+										input.New_Quantity = order_rec.Quantity;
+										input.warranty_period_In_Months = order_rec.warranty_period_In_Months;
+										input.Cost = order_rec.Price_per_piece;
+						)
+					}
+				}
+
+			}
+			validate_data6 as "validate data"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on user input of Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Quantity <= 0)
+										{
+											alert "Value should be greater than Zero";
+										}
+						)
+					}
+				}
+
+			}
+			validate_data7 as "validate data"
+			{
+				type =  form
+				form = Order
+
+				record event = on add or edit
+
+				on user input of warranty_period_In_Months
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.warranty_period_In_Months <= 0)
+										{
+											alert "Value should be greater than Zero";
+										}
+						)
+					}
+				}
+
+			}
+			hide_and_disable12 as "hide and disable"
+			{
+				type =  form
+				form = Purchase_Documents
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Order;
+					}
+				}
+
+			}
+			send_documents_to_the_dri as "send documents to the drive"
+			{
+				type =  form
+				form = Purchase_Documents
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											thisapp.upload.sendRecordToWorkdrive(input.ID);
+										openUrl("#Script:page.parent.refresh","parent window");
+						)
+					}
+				}
+
+			}
+		}
+
+		schedule
+		{
+			Asset_service_remainder_ as "Asset service remainder "
+			{
+				type =  schedule
+				start = "2026-03-16 09:00:00"
+				frequency = daily
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						asset_list = Asset_List[Asset_Return_Date == null];
+										for each  asset in asset_list
+										{
+											asset_rec = Items[ID == asset.Assets];
+											asset_data = Item_Details_List[ID == asset_rec.Assets_Expiry_Date];
+											emp_data = Employee_details[ID == asset.Employee_ID];
+											if(asset_data != null && asset_data.Next_Service_Date != null)
+											{
+												if(asset_data.Next_Service_Date <= zoho.currentdate.addDay(7))
+												{
+													sendmail
+													[
+														from :zoho.loginuserid
+														to :emp_data.Email
+														subject :"Reminder: Asset Scheduled for General Service"
+														message :"Dear " + emp_data.Name + ",<br><br>This is a reminder to please raise a request for the asset general service and ensure the service process is completed before the due date.<br><br>Timely servicing helps maintain the asset in good condition and prevents unexpected issues. Kindly take the necessary action at the earliest.<br><br>If you need any assistance, please contact the Asset Management Team.<br><br>Thank you,<br>Asset Management Team"
+													]
+												}
+											}
+										}
+					)
+					}
+				}
+			}
+			Warranty_Expiry_Remainder as "Warranty Expiry Remainder "
+			{
+				type =  schedule
+				start = "2026-03-18 16:00:00"
+				frequency = weekly
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						warrenty_expiry_list = Item_Details_List[ID != null && warranty_Expiry_Date <= zoho.currentdate.addDay(30)].count();
+										if(warrenty_expiry_list > 0)
+										{
+											sendmail
+											[
+												from :zoho.adminuserid
+												to :"thanavelthana2002@gmail.com"
+												subject :"Warranty Expiry Reminder for Asset"
+												message :"Dear Admin,<br>This is to inform you that the warranty for the below asset is nearing its expiry.Thank You."
+												Attachments :view:Item_Details_List_Report[warranty_Expiry_Date <= zoho.currentdate.addDay(30)] as PDF
+											]
+										}
+					)
+					}
+				}
+			}
+		}
+
+		approval
+		{
+			Send_purchase_order as "Send purchase order"
+			{
+				type =  approval
+				form = Order
+				display fields = [Store_Room_Item_ID,Item_Name,Asset_Sub_Category,Asset_Type,Total_Quantity,In_Stock_Quantity,Quantity]
+				on start
+				{
+				}
+				on level 1
+				{
+					approvers
+					(
+			 			role = "CEO"
+					)
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been approved."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Order Created";
+												//-------------------------------------------------------
+												url = "https://creatorapp.zohopublic.in/thanavel/devicehub/form-perma/Order/t8C171uqPrZAMJN76SGZ88Bf1vatdJ7CTftCjG6XjO8CaYyeCNBjG65x9CvYr9NX09ODDbO533vvVZHWpdurkfO1QSTrSwK67PZF?recLinkID=" + input.ID + "&viewLinkName=All_Orders";
+												vendor_rec = Vendor[ID == input.Store_Room_Item_ID.Vendor];
+												sendmail
+												[
+													from :zoho.adminuserid
+													to :vendor_rec.Email
+													subject :"Purchase Order Request"
+													message :"Dear " + vendor_rec.Company_Name + "<br>We would like to place an order for the following items:<br>Details:<br>Item: " + input.Item_Name + "<br>Quantity: " + input.Quantity + "<br><a href='" + url + "'>Order Details</a><br>Kindly confirm the availability, pricing, and estimated delivery timeline for the above items.<br>Please proceed with the order once confirmed.If you need any further information, feel free to contact us.<br>Looking forward to your confirmation.<br><br>Regards,<br>XXXX"
+												]
+						)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Rejected";
+						)
+						}
+					}
+				}
+			}
+			Asset_allocation as "Asset allocation"
+			{
+				type =  approval
+				form = Request[Assignment_Group.Assignment_Group == "Asset Management Team" && Issues.Issues == "Request for new Asset"]
+				display fields = [Employee_ID,Name,Email,Department,Assignment_Group,Issues,Description]
+				on start
+				{
+				}
+				on level 1
+				{
+					approvers
+					(
+		  				field = Manager
+					)
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been approved."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Awaiting Admin Approval";
+						)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Rejected";
+						)
+						}
+					}
+				}
+				on level 2
+				{
+					approvers
+					(
+			 			role = "CEO"
+					)
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been approved."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Opened";
+						)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Rejected";
+						)
+						}
+					}
+				}
+			}
+			Add_vendor as "Add vendor"
+			{
+				type =  approval
+				form = Vendor
+				display fields = [Vendor_Name,Company_Name,Phone_Number,Email,Vendor_ID,Vendor_id_index,Status]
+				on start
+				{
+				}
+				on level 1
+				{
+					approvers
+					(
+			 			role = "CEO"
+					)
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been approved."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Active";
+						)
+						}
+						actions 
+						{
+							sendmail
+							(
+								from : "zoho.adminuserid"
+								to : Email
+								subject : "Greetings and Welcome as Our Vendor Partner"
+								message : "<div style=\"background-color: #F4F9FA;padding:10px;\"><p class=\"isSelectedEnd\"><span>Dear ${Company_Name} </span> <span> , </span> <br></p><p class=\"isSelectedEnd\"><span>Greetings! </span> <br></p><p class=\"isSelectedEnd\"><span>We are pleased to welcome you as a valued vendor partner. We look forward to building a strong and successful business relationship with your organization. </span> <br></p><p class=\"isSelectedEnd\"><span>Your support and collaboration will play an important role in helping us deliver quality services and products. We appreciate your partnership and are confident that together we can achieve great results. </span> <br></p><p class=\"isSelectedEnd\"><span>If you require any assistance or have any questions regarding our processes, please feel free to contact our team. </span> <br></p><p class=\"isSelectedEnd\"><span>We look forward to a productive and long-term association with you. </span> <span> </span> <br></p><div><span>Best regards, </span> <br></div><div><span>Vendor Management Team </span> <br></div><p><br></p><div><br></div></div><div><br></div>"
+							)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Rejected";
+						)
+						}
+					}
+				}
+			}
+			Add_Employee as "Add Employee"
+			{
+				type =  approval
+				form = Employee_details
+				display fields = [Name,Phone_Number,Email,Gender,Blood_Group,Degree,Streams]
+				on start
+				{
+				}
+				on level 1
+				{
+					approvers
+					(
+			 			role = "CEO"
+					)
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been approved."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Status = "Active";
+						)
+						}
+						actions 
+						{
+							sendmail
+							(
+								from : "zoho.loginuserid"
+								to : Email
+								subject : "Welcome to the Team"
+								message : "<div style=\"background-color: #F4F9FA;padding:10px;\"><p class=\"isSelectedEnd\"><span>Dear ${Name} </span> <span> , </span> <br></p><p class=\"isSelectedEnd\"><span>Greetings! </span> <br></p><p class=\"isSelectedEnd\"><span>We are delighted to welcome you to our organization. We are excited to have you join our team and look forward to your contributions and success with us. </span> <br></p><p class=\"isSelectedEnd\"><span>Your skills and experience will be a valuable addition to our workplace. We hope you will find your time here both rewarding and enjoyable. </span> <br></p><p class=\"isSelectedEnd\"><span>If you need any assistance during your onboarding process, please feel free to reach out to the HR team or your reporting manager. </span> <br></p><p class=\"isSelectedEnd\"><span>Once again, welcome aboard! We wish you a successful journey with us. </span> <br></p><p><br></p><div><span>Best regards, </span> <br></div><div><span>XXXX Team </span> <br></div><p><br></p><div><br></div></div><div><br></div>"
+							)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+					}
+				}
+			}
+		}
+
+		blueprint
+		{
+    			track_order_status as "track order status"
+    			{
+        			type = Blueprint
+        			form = Asset_Category
+        			start
+        			{
+        			}
+        			stages
+        			{
+        			}
+        			transitions
+        			{
+        			}
+    			}
+		}
+
+
+		functions
+		{
+			update_stock as "update stock"
+			{
+				type =  functions
+				form = Store_Room
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						//open state less store room form and update the stock
+										openUrl("#form:Update_Store_Room_stock?Store_Room_Item_ID=" + input.ID,"popup window");
+					)
+					}
+				}
+			}
+			Update_comments as "Update comments"
+			{
+				type =  functions
+				form = Request
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#form:Comments?onload=Update" + "&Request_ID=" + input.ID + "&Assigned_To=" + input.Assigned_To + "&Status=" + input.Status + "&Asset_ID=" + input.Asset_ID,"popup window");
+					)
+					}
+				}
+			}
+			Assign_asset_to_the_emplo as "Assign asset to the employee"
+			{
+				type =  functions
+				form = Request
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#form:Asset_Allocation?Employee_ID=" + input.Employee_ID + "&Request_ID=" + input.ID,"popup window","width=80%");
+					)
+					}
+				}
+			}
+			Assign_agent_to_the_reque as "Assign agent to the request"
+			{
+				type =  functions
+				form = Request
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#form:Comments?onload=Assign" + "&Request_ID=" + input.ID + "&Assigned_To=" + input.Assigned_To + "&Status=" + input.Status,"popup window");
+					)
+					}
+				}
+			}
+			Issue_the_asset as "Issue the asset"
+			{
+				type =  functions
+				form = Asset_Allocation
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						//change status in allocation form;
+										input.Status = "Issued";
+										//change status in items form
+										//mark item as In-Use
+										for each  asset in input.Assets
+										{
+											item_rec = Items[ID == asset.Assets];
+											item_rec.Status="In-Use";
+											asset_rec = Asset_List[ID == asset];
+											asset_rec.Asset_Issue_Date=zoho.currentdate;
+										}
+					)
+					}
+				}
+			}
+			return_the_asset as "return the asset"
+			{
+				type =  functions
+				form = Asset_List
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						item_rec = Items[ID == input.Assets];
+										item_rec.Status="Available";
+										input.Asset_Return_Date = zoho.currentdate;
+					)
+					}
+				}
+			}
+			Send_purchase_order_to_ve as "Send purchase order to vendor"
+			{
+				type =  functions
+				form = Store_Room
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:Order?Store_Room_Item_ID=" + input.ID,"popup window");
+					)
+					}
+				}
+			}
+			confirmed_order as "confirmed order"
+			{
+				type =  functions
+				form = Order
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#form:Copy_of_Order?Order_ID=" + input.Order_ID + "&Store_Room_Item_ID=" + input.Store_Room_Item_ID + "&Status=" + input.Status,"popup window");
+					)
+					}
+				}
+			}
+			upload_document_to_the_wo as "upload document to the work drive"
+			{
+				type =  functions
+				form = Order
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#form:Purchase_Documents?Order=" + input.ID,"popup window");
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Employee"
+			{
+				name = "Employee"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+				ModulePermissions
+				{
+					Asset_Sub_Category
+					{
+						allFieldsVisible= true 
+					}
+					Degree
+					{
+						allFieldsVisible= true 
+					}
+					Assignment_Group
+					{
+						allFieldsVisible= true 
+					}
+					Issues
+					{
+						allFieldsVisible= true 
+					}
+					Comments
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Comments={"View","Edit"}
+						}
+					}
+					Item_Details_List
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Item_Details_List_Report={"View","Edit"}
+						}
+					}
+					Request
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Asset_Request={"View"}
+							Asset_Requests={"View","Edit"}
+							Asset_services_Request={"View"}
+							All_Requests={"View","Edit"}
+							Requests={"View","Edit"}
+						}
+					}
+					Vendor
+					{
+						allFieldsVisible= true 
+					}
+					Store_Room
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Store_Room={"View"}
+						}
+					}
+					Update_Store_Room_stock
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+					}
+					Asset_Category
+					{
+						allFieldsVisible= true 
+					}
+					Role
+					{
+						allFieldsVisible= true 
+					}
+					Asset_Allocation
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Asset_Allocations={"View","Edit"}
+						}
+					}
+					Department
+					{
+						allFieldsVisible= true 
+					}
+					Branch
+					{
+						allFieldsVisible= true 
+					}
+					Items
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Items={"View","Edit"}
+						}
+					}
+					Asset_Type
+					{
+						allFieldsVisible= true 
+					}
+					Employee_details
+					{
+						allFieldsVisible= true 
+					}
+					Asset_List
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Asset_Lists={"View","Edit"}
+						}
+					}
+					Streams
+					{
+						allFieldsVisible= true 
+					}
+					Dashboard
+					{
+						enabled = tab
+					}
+				}
+			}
+			"Admin"
+			{
+				name = "Admin"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+				ModulePermissions
+				{
+					Asset_Sub_Category
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Asset_Sub_Category_Report={"View","Edit","Delete"}
+						}
+					}
+					Degree
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Degrees={"View","Edit","Delete"}
+						}
+					}
+					Assignment_Group
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Assignment_Groups={"View","Edit","Delete"}
+						}
+					}
+					Issues
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Issues={"View","Edit","Delete"}
+						}
+					}
+					Comments
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Comments={"View","Edit","Delete"}
+						}
+					}
+					Item_Details_List
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Item_Details_List_Report={"View","Edit","Delete"}
+						}
+					}
+					Request
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Asset_Request={"View"}
+							Asset_Requests={"View","Edit","Delete"}
+							Asset_services_Request={"View"}
+							All_Requests={"View","Edit","Delete"}
+							Requests={"View","Edit","Delete"}
+						}
+					}
+					Vendor
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Vendors={"View","Edit","Delete"}
+						}
+					}
+					Store_Room
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Store_Room={"View","Edit","Delete"}
+						}
+					}
+					Update_Store_Room_stock
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+					}
+					Asset_Category
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Asset_Categories={"View","Edit","Delete"}
+						}
+					}
+					Role
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Roles={"View","Edit","Delete"}
+						}
+					}
+					Asset_Allocation
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Asset_Allocations={"View","Edit","Delete"}
+						}
+					}
+					Department
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Departments={"View","Edit","Delete"}
+						}
+					}
+					Branch
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Branches={"View","Edit","Delete"}
+						}
+					}
+					Items
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Items={"View","Edit","Delete"}
+						}
+					}
+					Asset_Type
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Asset_Types={"View","Edit","Delete"}
+						}
+					}
+					Employee_details
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Employee_Details={"View","Edit","Delete"}
+						}
+					}
+					Asset_List
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Asset_Lists={"View","Edit","Delete"}
+						}
+					}
+					Streams
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Streams={"View","Edit","Delete"}
+						}
+					}
+					Dashboard
+					{
+						enabled = tab
+					}
+				}
+			}
+			"Manager"
+			{
+				name = "Manager"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Manager Profile\n"
+				ModulePermissions
+				{
+					Order
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Orders={"View","Edit"}
+						}
+					}
+					Asset_Sub_Category
+					{
+						allFieldsVisible= true 
+					}
+					Degree
+					{
+						allFieldsVisible= true 
+					}
+					Assignment_Group
+					{
+						allFieldsVisible= true 
+					}
+					Issues
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Issues={"View","Edit"}
+						}
+					}
+					Comments
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Comments={"View","Edit"}
+						}
+					}
+					Item_Details_List
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Item_Details_List_Report={"View","Edit"}
+						}
+					}
+					Request
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Asset_Request={"View"}
+							All_Requests={"View","Edit"}
+							Service_Requests={"View"}
+							Asset_Requests={"View","Edit"}
+							Ticket_Counts={"View"}
+							Asset_services_Request={"View"}
+							Requests={"View","Edit"}
+						}
+					}
+					Vendor
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Vendors={"View","Edit","Delete"}
+						}
+					}
+					Store_Room
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Over_All_Count={"View"}
+							All_Store_Room={"View","Edit"}
+						}
+					}
+					Update_Store_Room_stock
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+					}
+					Asset_Category
+					{
+						allFieldsVisible= true 
+					}
+					Role
+					{
+						allFieldsVisible= true 
+					}
+					Asset_Allocation
+					{
+						allFieldsVisible= true 
+					}
+					Department
+					{
+						allFieldsVisible= true 
+					}
+					Copy_of_Order
+					{
+						allFieldsVisible= true 
+					}
+					Branch
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Branches={"View","Edit"}
+						}
+					}
+					Items
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Items={"View","Edit"}
+							Items1={"View"}
+						}
+					}
+					Asset_Type
+					{
+						allFieldsVisible= true 
+					}
+					Employee_details
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Employee_Details={"View","Edit"}
+						}
+					}
+					Asset_List
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Asset_Lists={"View","Edit"}
+						}
+					}
+					Streams
+					{
+						allFieldsVisible= true 
+					}
+					Dashboard
+					{
+						enabled = tab
+					}
+				}
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+					"Admin"
+					{
+						description = ""
+						"Manager"
+						{
+							description = ""
+							"Employee"
+							{
+								description = ""
+							}
+						}
+					}
+				}
+			}
+	}
+
+
+	connections
+	{
+		zoho_workdrive_connection
+		(
+			displayname = "Zoho WorkDrive Connection"
+			connector = zoho_workdrive
+			permissions = {"add_comment","add_members_to_team_folder","all_file_operations","all_organization_operations","create_data_template","create_external_collection","create_group","create_label","create_share_link","create_split_page","create_team_folder","delete_collection","delete_comment","delete_data_template","delete_group","delete_label","delete_member_from_team_folder","delete_team_folder","disable_collection","download_file","enable_collection","get_all_collections","get_all_comments","get_all_team_members","get_file_details","get_group","get_label","get_my_user_details","get_share_link","get_shared_file","get_team_folder","remove_file_access","rename_data_template","rename_file","rename_team_folder","search_file","share_file","update_comment","update_group_name","update_label_name","update_share_link","update_team_name","upload_file"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Asset_Category
+			{
+				label placement = left
+			}
+			form Asset_Allocation
+			{
+				label placement = left
+			}
+			form Asset_List
+			{
+				label placement = left
+			}
+			form Asset_Sub_Category
+			{
+				label placement = left
+			}
+			form Asset_Type
+			{
+				label placement = left
+			}
+			form Assignment_Group
+			{
+				label placement = left
+			}
+			form Branch
+			{
+				label placement = left
+			}
+			form Comments
+			{
+				label placement = left
+			}
+			form Copy_of_Order
+			{
+				label placement = left
+			}
+			form Degree
+			{
+				label placement = left
+			}
+			form Department
+			{
+				label placement = left
+			}
+			form Employee_details
+			{
+				label placement = left
+			}
+			form Issues
+			{
+				label placement = left
+			}
+			form Item_Details_List
+			{
+				label placement = left
+			}
+			form Items
+			{
+				label placement = left
+			}
+			form Order
+			{
+				label placement = left
+			}
+			form Purchase_Documents
+			{
+				label placement = left
+			}
+			form Request
+			{
+				label placement = left
+			}
+			form Role
+			{
+				label placement = left
+			}
+			form Store_Room
+			{
+				label placement = left
+			}
+			form Streams
+			{
+				label placement = left
+			}
+			form Update_Store_Room_stock
+			{
+				label placement = left
+			}
+			form Vendor
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Vendors
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Vendor_ID as "Vendor ID"
+								Vendor_Name as "Vendor Name"
+								Company_Name as "Company  Name"
+								Phone_Number as "Phone"
+								Email
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Company_Name as "Company  Name"
+								Phone_Number as "Phone"
+								Vendor_Name as "Vendor Name"
+								Email
+								Vendor_id_index as "Vendor id index"
+								Vendor_ID as "Vendor ID"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Asset_Categories
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Category as " Category"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Category as " Category"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Asset_Sub_Category_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Asset_Category as "Asset  Category"
+								SubCategory as " SubCategory"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								SubCategory as " SubCategory"
+								Asset_Category as "Asset  Category"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Asset_Types
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Asset_Category as "Asset  Category"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Asset_Category as "Asset  Category"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Branches
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Branch_ID as "Branch ID"
+								Branch_name as "Branch name"
+								Address
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Branch_name as "Branch name"
+								Address
+								Branch_id_index as "Branch id index"
+								Branch_ID as "Branch ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Items
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Asset_ID as "Asset ID"
+								Assets_Expiry_Date.Item_ID as "Serial Number"
+								Items.Item_Names as "Asset Name"
+								Asset_Category as "Asset  Category"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+								Barcode
+								Branch
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = -2
+		     				title = "Asset Information"
+							fields
+							(
+								Asset_ID as "Asset ID"
+								Assets_Expiry_Date.Item_ID as "Serial Number"
+								Asset_Name as "Asset Name"
+								Asset_Category as "Asset  Category"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+								Barcode
+								Assets_Expiry_Date.Cost as "Cost"
+								Status
+							)
+						)
+						datablock6
+						(
+							layout type = -1
+		     				title = "Assets History"
+		     				related field = Asset_List.Assets
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Employee_ID.Name as "Name"
+								Asset_Issue_Date as "Asset Issue Date"
+								Asset_Return_Date as "Asset Return Date"
+							)
+						)
+						datablock7
+						(
+							layout type = -1
+		     				title = "Asset Service and Maintenance History"
+		     				related field = Comments.Asset_ID[Status == "Closed"]
+							fields
+							(
+								Request_ID as "Request ID"
+								Assigned_To as "Assigned To"
+								Edited_By as "Edited By"
+								Date_Time as "Date-Time"
+								Comment
+								Cost
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Store_Room
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								"Update stock"
+								Store_Room_Item_ID as "Store Room Item ID"
+								Item_Names as "Item Name"
+								Asset_Category as "Asset  Category"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+								Description as "Description "
+								Vendor
+								Total_Quantity as "Total Quantity"
+								Available_Quantity as "Available Quantity"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = -2
+		     				title = "Product Details"
+							fields
+							(
+								Store_Room_Item_ID as "Store Room Item ID"
+								Item_Names as "Item Name"
+								Asset_Category as "Asset  Category"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+								Description as "Description "
+								Total_Quantity as "Total Quantity"
+								Available_Quantity as "Available Quantity"
+								Is_stock_in_queue as "Is stock in queue"
+							)
+						)
+						datablock3
+						(
+							layout type = -2
+		     				title = "Vendor"
+		     				related field = Vendor
+							fields
+							(
+								Vendor_ID as "Vendor ID"
+								Vendor_Name as "Vendor Name"
+								Company_Name as "Company  Name"
+								Phone_Number as "Phone"
+								Email
+								Status
+							)
+						)
+						datablock4
+						(
+							layout type = -1
+		     				title = "Item Details List"
+		     				related field = Item_Details_List.Store_Room[Status == "Available"]
+							fields
+							(
+								Item_ID as "Serial Number"
+								Store_Room.Item_Names as "Item Name"
+								purchased_Date as "purchased Date"
+								warranty_Expiry_Date as "warranty Expiry Date"
+								Next_Service_Date as "Next Service Date"
+								Cost
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+			 				"Send PO"
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Item_Details_List_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Item_ID as "Item ID"
+								Store_Room as "Store Room"
+								Store_Room.Item_Names as "Item Name"
+								purchased_Date as "purchased Date"
+								warranty_Expiry_Date as "warranty Expiry Date"
+								Next_Service_Date as "Next Service Date"
+								Cost
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								purchased_Date as "purchased Date"
+								warranty_Expiry_Date as "warranty Expiry Date"
+								Cost
+								warranty_period as "warranty period(In Months)"
+								Store_Room as "Store Room"
+								Status
+								Item_ID as "Item ID"
+								Next_Service_Date as "Next Service Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Employee_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Image
+								Name
+								Phone_Number as "Phone"
+								Email
+								Gender
+								Blood_Group as "Blood Group"
+								Department
+								Assignment_Group as "Assignment Group"
+								Role
+								Assignment_Group.Manager as "Reporting Manager"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Email
+								Employee_ID as "Employee ID"
+								Gender
+								Blood_Group as "Blood Group"
+								Image
+								Degree
+								Streams
+								Years_of_Experience as "Years of Experience"
+								Department
+								Assignment_Group as "Assignment Group"
+								Role
+								Status
+								Date_Of_Joining as "Date Of Joining"
+								Branch
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Degrees
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Degree
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Degree
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Streams
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Degree
+								Streams
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Degree
+								Streams
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Departments
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Assignment_Groups
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Department
+								Assignment_Group as "Assignment Group"
+								Manager
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Department
+								Assignment_Group as "Assignment Group"
+								Manager
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Roles
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Request_ID as "Request ID"
+								Employee_ID as "Employee ID"
+								Name
+								Email
+								Assignment_Group as "Assignment Group"
+								Issues
+								Description
+								Assigned_To as "Assigned To"
+								Requested_Date as "Requested Date"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = -2
+		     				title = "Request Details"
+							fields
+							(
+								Request_ID as "Request ID"
+								Employee_ID as "Employee ID"
+								Name
+								Email
+								Assignment_Group as "Assignment Group"
+								Issues
+								Description
+								Requested_Date as "Requested Date"
+								Assigned_To as "Assigned To"
+								Status
+							)
+						)
+						datablock2
+						(
+							layout type = -2
+		     				title = "Assigned To"
+							fields
+							(
+								Assigned_To.Image as "Image"
+								Assigned_To.Employee_ID as "Employee ID"
+								Assigned_To.Name as "Name"
+								Assigned_To.Email as "Email"
+								Assigned_To.Phone_Number as "Phone"
+								Assigned_To.Assignment_Group as "Assignment Group"
+								Assigned_To.Role as "Role"
+								Assigned_To.Branch as "Branch"
+							)
+						)
+						datablock3
+						(
+							layout type = -1
+		     				title = "Comments"
+		     				related field = Comments.Request_ID
+							fields
+							(
+								Assigned_To as "Assigned To"
+								Edited_By as "Edited By"
+								Date_Time as "Date-Time"
+								Comment
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Issues
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Department
+								Assignment_Group as "Assignment Group"
+								Issues
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Department
+								Assignment_Group as "Assignment Group"
+								Issues
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Asset_Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								"Assign Asset"
+								"Update"
+								Request_ID as "Request ID"
+								Employee_ID as "Employee ID"
+								Name
+								Email
+								Assignment_Group as "Assignment Group"
+								Issues
+								Description
+								Assigned_To as "Assigned To"
+								Requested_Date as "Requested Date"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = -2
+		     				title = "Request Details"
+							fields
+							(
+								Request_ID as "Request ID"
+								Employee_ID as "Employee ID"
+								Name
+								Email
+								Assignment_Group as "Assignment Group"
+								Issues
+								Description
+								Requested_Date as "Requested Date"
+								Assigned_To as "Assigned To"
+								Status
+							)
+						)
+						datablock4
+						(
+							layout type = -2
+		     				title = "Assigned To"
+							fields
+							(
+								Assigned_To.Image as "Image"
+								Assigned_To.Employee_ID as "Employee ID"
+								Assigned_To.Name as "Name"
+								Assigned_To.Email as "Email"
+								Assigned_To.Phone_Number as "Phone"
+								Assigned_To.Assignment_Group as "Assignment Group"
+								Assigned_To.Role as "Role"
+								Assigned_To.Branch as "Branch"
+							)
+						)
+						datablock3
+						(
+							layout type = -1
+		     				title = "Comments"
+		     				related field = Comments.Request_ID
+							fields
+							(
+								Request_ID as "Request ID"
+								Edited_By as "Edited By"
+								Date_Time as "Date-Time"
+								Comment
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								"Assign Agent"
+								"Update"
+								Request_ID as "Request ID"
+								Employee_ID as "Employee ID"
+								Name
+								Email
+								Assignment_Group as "Assignment Group"
+								Issues
+								Description
+								Requested_Date as "Requested Date"
+								Assigned_To as "Assigned To"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = -2
+		     				title = "Request Details"
+							fields
+							(
+								Request_ID as "Request ID"
+								Employee_ID as "Employee ID"
+								Name
+								Email
+								Assignment_Group as "Assignment Group"
+								Issues
+								Description
+								Requested_Date as "Requested Date"
+								Assigned_To as "Assigned To"
+								Status
+							)
+						)
+						datablock4
+						(
+							layout type = -2
+		     				title = "Assigned To"
+							fields
+							(
+								Assigned_To.Image as "Image"
+								Assigned_To.Employee_ID as "Employee ID"
+								Assigned_To.Name as "Name"
+								Assigned_To.Email as "Email"
+								Assigned_To.Phone_Number as "Phone"
+								Assigned_To.Assignment_Group as "Assignment Group"
+								Assigned_To.Role as "Role"
+								Assigned_To.Branch as "Branch"
+							)
+						)
+						datablock3
+						(
+							layout type = -1
+		     				title = "Comments"
+		     				related field = Comments.Request_ID
+							fields
+							(
+								Request_ID as "Request ID"
+								Edited_By as "Edited By"
+								Date_Time as "Date-Time"
+								Comment
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Asset_Allocations
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								"Issue "
+								Allocation_ID as "Allocation ID"
+								Employee_ID as "Employee ID"
+								Phone_Number as "Phone"
+								Email
+								Reporting_Manager as "Reporting Manager"
+								Branch
+								Assets.Asset_Type as "Assets"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Phone_Number as "Phone"
+								Email
+								Reporting_Manager as "Reporting Manager"
+								Allocation_ID as "Allocation ID"
+								Allocation_ID_index as "Allocation ID index"
+								Branch
+								Status
+								Request_ID as "Request ID"
+								Role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Asset_Lists
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								"Return"
+								Employee_ID as "Employee ID"
+								Employee_ID.Name as "Name"
+								Assets
+								Asset_Issue_Date as "Asset Issue Date"
+								Asset_Return_Date as "Asset Return Date"
+								Branch
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Asset_Category as "Asset  Category"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+								Assets
+								Branch
+								warranty_Expiry_Date as "warranty Expiry Date"
+								Asset_Return_Date as "Asset Return Date"
+								Asset_Issue_Date as "Asset Issue Date"
+								Employee_ID as "Employee ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Comments
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								onload as "Action"
+								Request_ID as "Request ID"
+								Edited_By as "Edited By"
+								Date_Time as "Date-Time"
+								Comment
+								Status
+								Asset_ID as "Asset ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								onload as "Action"
+								Comment
+								Request_ID as "Request ID"
+								Edited_By as "Edited By"
+								Date_Time as "Date-Time"
+								Assigned_To as "Assigned To"
+								Status
+								Asset_ID as "Asset ID"
+								Cost
+								Asset_Recived as "Asset Recived"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Service_Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								"Update"
+								Request_ID as "Request ID"
+								Employee_ID as "Employee ID"
+								Name
+								Email
+								Assignment_Group as "Assignment Group"
+								Issues
+								Description
+								Requested_Date as "Requested Date"
+								Assigned_To as "Assigned To"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = -2
+		     				title = "Request Details"
+							fields
+							(
+								Request_ID as "Request ID"
+								Employee_ID as "Employee ID"
+								Name
+								Email
+								Assignment_Group as "Assignment Group"
+								Issues
+								Description
+								Requested_Date as "Requested Date"
+								Assigned_To as "Assigned To"
+								Status
+							)
+						)
+						datablock4
+						(
+							layout type = -2
+		     				title = "Assigned To"
+							fields
+							(
+								Assigned_To.Image as "Image"
+								Assigned_To.Employee_ID as "Employee ID"
+								Assigned_To.Name as "Name"
+								Assigned_To.Email as "Email"
+								Assigned_To.Phone_Number as "Phone"
+								Assigned_To.Assignment_Group as "Assignment Group"
+								Assigned_To.Role as "Role"
+								Assigned_To.Branch as "Branch"
+							)
+						)
+						datablock3
+						(
+							layout type = -1
+		     				title = "Comments"
+		     				related field = Comments.Request_ID
+							fields
+							(
+								Request_ID as "Request ID"
+								Edited_By as "Edited By"
+								Date_Time as "Date-Time"
+								Comment
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Orders
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								"Status"
+								Order_ID as "Order ID"
+								Store_Room_Item_ID as "Store Room Item ID"
+								Item_Name as "Item Name"
+								Added_Time as "Date"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+								Quantity
+								Available_Quantity as "Available Quantity"
+								Price_per_piece as "Price per piece"
+								Total_Amount as "Total Amount"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Store_Room_Item_ID as "Store Room Item ID"
+								Item_Name as "Item Name"
+								Asset_Sub_Category as "Asset Sub-Category"
+								Asset_Type as "Asset Type"
+								Total_Quantity as "Total Quantity"
+								In_Stock_Quantity as "In Stock Quantity"
+								Quantity
+								Order_ID as "Order ID"
+								Order_id_index as "Order id index"
+								Status
+								Available_Quantity as "Available Quantity"
+								Price_per_piece as "Price per piece"
+								Total_Amount as "Total Amount"
+								warranty_period_In_Months as "warranty period(In Months)"
+								Folder_Path as "Folder Path"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+			 				"Upload Documents"
+    		 				Edit 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Purchase_Documents
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Purchase_Documents as "Purchase Documents"
+								Order
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Purchase_Documents as "Purchase Documents"
+								Order
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Asset_Request
+			{
+				legend = RIGHT
+			}
+ 
+			report Asset_services_Request
+			{
+				legend = RIGHT
+			}
+ 
+			report Over_All_Count
+			{
+				legend = RIGHT
+			}
+ 
+			report Items1
+			{
+				legend = RIGHT
+			}
+ 
+			report Ticket_Counts
+			{
+				legend = RIGHT
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Asset_Type
+				{
+					icon = "tech-2-keyboard-wireless"
+				}
+				form  Asset_Sub_Category
+				{
+					icon = "business-money-coins"
+				}
+				form  Asset_Category
+				{
+					icon = "business-hierarchy-53"
+				}
+				form  Vendor
+				{
+					icon = "shopping-shop-location"
+				}
+				form  Branch
+				{
+					icon = "objects-leaf-38"
+				}
+				form  Item_Details_List
+				{
+					icon = "shopping-receipt-list-43"
+				}
+				form  Store_Room
+				{
+					icon = "shopping-shop-location"
+				}
+				form  Items
+				{
+					icon = "design-2-selection"
+				}
+				form  Degree
+				{
+					icon = "education-paper-diploma"
+				}
+				form  Streams
+				{
+					icon = "media-2-music-cloud"
+				}
+				form  Department
+				{
+					icon = "furniture-cabinet"
+				}
+				form  Assignment_Group
+				{
+					icon = "design-2-group"
+				}
+				form  Role
+				{
+					icon = "tech-watch-time"
+				}
+				form  Issues
+				{
+					icon = "design-bug"
+				}
+				form  Request
+				{
+					icon = "business-money-coins"
+				}
+				form  Comments
+				{
+					icon = "ui-1-notification-69"
+				}
+				form  Asset_Allocation
+				{
+					icon = "business-money-coins"
+				}
+				form  Asset_List
+				{
+					icon = "shopping-receipt-list-43"
+				}
+				form  Employee_details
+				{
+					icon = "users-2-contacts-44"
+				}
+				form  Copy_of_Order
+				{
+					icon = "tech-desktop"
+				}
+				form  Order
+				{
+					icon = "shopping-delivery-fast"
+				}
+				form  Update_Store_Room_stock
+				{
+					icon = "tech-desktop"
+				}
+				form  Purchase_Documents
+				{
+					icon = "shopping-tag-sale"
+				}
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+			}
+			space WorkSpace
+			{
+				displayname = "WorkSpace"
+				icon = "objects-spaceship"
+
+				section Dashboard
+				{
+					displayname = "Dashboard"
+					icon = "ui-1-dashboard-half"
+					page Dashboard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+				section Items
+				{
+					displayname = "Items"
+					icon = "design-2-selection"
+					report All_Items
+					{
+						icon = "tech-desktop"
+					}
+					report All_Store_Room
+					{
+						icon = "tech-desktop"
+					}
+					report All_Orders
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Requests
+				{
+					displayname = "Requests"
+					icon = "business-stock"
+					report All_Requests
+					{
+						icon = "tech-desktop"
+					}
+					report Requests
+					{
+						icon = "shopping-newsletter"
+					}
+					report Asset_Requests
+					{
+						icon = "shopping-newsletter"
+					}
+					report Service_Requests
+					{
+						icon = "shopping-newsletter"
+					}
+				}
+				section Assets
+				{
+					displayname = "Assets"
+					icon = "business-money-coins"
+					report All_Asset_Allocations
+					{
+						icon = "tech-desktop"
+					}
+					report All_Asset_Lists
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			space Management
+			{
+				displayname = "Management"
+				icon = "objects-spaceship"
+
+				section Branches
+				{
+					displayname = "Branches"
+					icon = "objects-leaf-38"
+					report All_Branches
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Employee_Details
+				{
+					displayname = "Employee Details"
+					icon = "users-2-contacts-44"
+					report All_Employee_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Vendors
+				{
+					displayname = "Vendors"
+					icon = "shopping-shop-location"
+					report All_Vendors
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			space Configuration
+			{
+				displayname = "Configuration"
+				icon = "objects-spaceship"
+
+				section Asset_Data
+				{
+					displayname = "Asset Data"
+					icon = "business-hierarchy-53"
+					report All_Asset_Categories
+					{
+						icon = "tech-desktop"
+					}
+					report Asset_Sub_Category_Report
+					{
+						icon = "tech-desktop"
+					}
+					report All_Asset_Types
+					{
+						icon = "tech-desktop"
+					}
+					report Item_Details_List_Report
+					{
+						icon = "tech-desktop"
+					}
+					report All_Purchase_Documents
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Qualification_Data
+				{
+					displayname = "Qualification Data"
+					icon = "users-2-child"
+					report All_Degrees
+					{
+						icon = "tech-desktop"
+					}
+					report All_Streams
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Request_Data
+				{
+					displayname = "Request Data"
+					icon = "design-bug"
+					report All_Issues
+					{
+						icon = "tech-desktop"
+					}
+					report All_Comments
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Employee_Data
+				{
+					displayname = "Employee Data"
+					icon = "users-2-child"
+					report All_Departments
+					{
+						icon = "tech-desktop"
+					}
+					report All_Assignment_Groups
+					{
+						icon = "tech-desktop"
+					}
+					report All_Roles
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			space Others
+			{
+				displayname = "Others"
+				icon = "objects-spaceship"
+
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section Reports
+				{
+					displayname = "Reports"
+					icon = "users-2-child"
+ 
+					report Items1
+					{
+						icon = "design-2-selection"
+					}
+ 
+					report Asset_services_Request
+					{
+						icon = "shopping-newsletter"
+					}
+ 
+					report Asset_Request
+					{
+						icon = "shopping-newsletter"
+					}
+ 
+					report Over_All_Count
+					{
+						icon = "shopping-shop-location"
+					}
+ 
+					report Ticket_Counts
+					{
+						icon = "shopping-newsletter"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			layout
+			{
+				theme = "theme_5"
+			}
+			font = "lato"
+			color options
+			{
+				name = "custom_color_5"
+				brand color = "#260202"
+				navigation background color = "#a6868b"
+				type = "custom"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Asset_Category
+			{
+				label placement = auto
+			}
+			form Asset_Allocation
+			{
+				label placement = auto
+			}
+			form Asset_List
+			{
+				label placement = auto
+			}
+			form Asset_Sub_Category
+			{
+				label placement = auto
+			}
+			form Asset_Type
+			{
+				label placement = auto
+			}
+			form Assignment_Group
+			{
+				label placement = auto
+			}
+			form Branch
+			{
+				label placement = auto
+			}
+			form Comments
+			{
+				label placement = auto
+			}
+			form Copy_of_Order
+			{
+				label placement = auto
+			}
+			form Degree
+			{
+				label placement = auto
+			}
+			form Department
+			{
+				label placement = auto
+			}
+			form Employee_details
+			{
+				label placement = auto
+			}
+			form Issues
+			{
+				label placement = auto
+			}
+			form Item_Details_List
+			{
+				label placement = auto
+			}
+			form Items
+			{
+				label placement = auto
+			}
+			form Order
+			{
+				label placement = auto
+			}
+			form Purchase_Documents
+			{
+				label placement = auto
+			}
+			form Request
+			{
+				label placement = auto
+			}
+			form Role
+			{
+				label placement = auto
+			}
+			form Store_Room
+			{
+				label placement = auto
+			}
+			form Streams
+			{
+				label placement = auto
+			}
+			form Update_Store_Room_stock
+			{
+				label placement = auto
+			}
+			form Vendor
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				type = "custom"
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Asset_Category
+			{
+				label placement = auto
+			}
+			form Asset_Allocation
+			{
+				label placement = auto
+			}
+			form Asset_List
+			{
+				label placement = auto
+			}
+			form Asset_Sub_Category
+			{
+				label placement = auto
+			}
+			form Asset_Type
+			{
+				label placement = auto
+			}
+			form Assignment_Group
+			{
+				label placement = auto
+			}
+			form Branch
+			{
+				label placement = auto
+			}
+			form Comments
+			{
+				label placement = auto
+			}
+			form Copy_of_Order
+			{
+				label placement = auto
+			}
+			form Degree
+			{
+				label placement = auto
+			}
+			form Department
+			{
+				label placement = auto
+			}
+			form Employee_details
+			{
+				label placement = auto
+			}
+			form Issues
+			{
+				label placement = auto
+			}
+			form Item_Details_List
+			{
+				label placement = auto
+			}
+			form Items
+			{
+				label placement = auto
+			}
+			form Order
+			{
+				label placement = auto
+			}
+			form Purchase_Documents
+			{
+				label placement = auto
+			}
+			form Request
+			{
+				label placement = auto
+			}
+			form Role
+			{
+				label placement = auto
+			}
+			form Store_Room
+			{
+				label placement = auto
+			}
+			form Streams
+			{
+				label placement = auto
+			}
+			form Update_Store_Room_stock
+			{
+				label placement = auto
+			}
+			form Vendor
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				type = "custom"
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+	reports configuration
+	{
+	
+		Version = 2000050195005
+		Key     = "DbD6fGyu7HJOU1qspDteg4pZkPRwUEV7QjNrNFwZRjeN1eWOwbruy9NZvrEYfPG9Szj7z5wu1w59GzfEmgAYf5zX39K62Qz1sQr8"
+	}
+}
