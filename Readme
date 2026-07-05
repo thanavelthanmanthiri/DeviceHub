@@ -1,0 +1,176 @@
+# DeviceHub – Asset Management System
+
+## Overview
+
+DeviceHub is a comprehensive **Asset Management System** built using **Zoho Creator** and **Deluge**. The application helps organizations efficiently manage IT and non-IT assets, inventory, employee asset allocation, purchase records, and maintenance activities from a centralized platform.
+
+The system automates asset tracking, stock updates, approval workflows, and reporting, reducing manual effort while improving inventory visibility and operational efficiency.
+
+---
+
+## Features
+
+* Asset Category Management
+* Asset Subcategory Management
+* Asset Type Management
+* Asset Inventory Tracking
+* Employee Asset Allocation
+* Asset Request Management
+* Vendor Management
+* Purchase Order Management
+* Store Room Inventory
+* Stock Management
+* Issue & Maintenance Tracking
+* Approval Workflows
+* Role-Based User Access
+* Reports & Dashboards
+
+---
+
+## Modules
+
+### Asset Management
+
+* Asset Categories
+* Asset Sub Categories
+* Asset Types
+* Asset Master
+* Asset Allocation
+
+### Inventory
+
+* Store Rooms
+* Items
+* Stock Updates
+* Inventory Tracking
+
+### Employee Management
+
+* Employees
+* Departments
+* Branches
+* Roles
+
+### Procurement
+
+* Vendors
+* Purchase Orders
+* Purchase Documents
+
+### Support
+
+* Asset Requests
+* Issue Tracking
+* Comments
+
+---
+
+## Workflow
+
+1. Create Asset Categories and Asset Types.
+2. Add vendors and purchase assets.
+3. Store assets in inventory.
+4. Allocate assets to employees.
+5. Track asset availability and status.
+6. Manage maintenance and issue requests.
+7. Update stock automatically after allocation or return.
+8. Generate reports and dashboards.
+
+---
+
+## Technologies Used
+
+* Zoho Creator
+* Deluge Script
+* Zoho Creator Workflows
+* Forms
+* Reports
+* Dashboards
+* Lookup Relationships
+* Role-Based Permissions
+
+---
+
+## Key Automations
+
+* Automatic Asset ID Generation
+* Asset Status Updates
+* Stock Quantity Updates
+* Employee Asset Assignment
+* Request Approval Workflow
+* Inventory Synchronization
+* Purchase Record Management
+
+---
+
+## Reports
+
+* Asset List
+* Available Assets
+* Allocated Assets
+* Employee Asset Report
+* Vendor Report
+* Purchase Report
+* Inventory Report
+* Stock Summary
+* Issue Report
+
+---
+
+## Skills Demonstrated
+
+* Application Design
+* Database Modeling
+* Deluge Programming
+* Business Workflow Automation
+* Inventory Management
+* Role-Based Security
+* Report & Dashboard Development
+* Form Validation
+* Process Automation
+
+---
+
+## Future Enhancements
+
+* QR Code Asset Tracking
+* Barcode Scanner Integration
+* Mobile Application
+* Email & SMS Notifications
+* REST API Integration
+* Asset Depreciation Reports
+* Warranty Reminder Automation
+
+---
+
+## Screenshots
+
+* Dashboard
+* Asset List
+* Asset Allocation
+* Inventory Management
+* Vendor Management
+* Purchase Orders
+* Reports
+
+---
+
+## Author
+
+**Thanavel**
+
+Zoho Developer
+
+### Technical Skills
+
+* Zoho Creator
+* Zoho CRM
+* Zoho Billing
+* Deluge
+* REST APIs
+* Workflow Automation
+* JavaScript
+* HTML & CSS
+* SQL
+
+If you found this project helpful, feel free to star the repository.
